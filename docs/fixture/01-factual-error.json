@@ -1,0 +1,78 @@
+{
+  "case": "01-factual-error",
+  "expected": "fail",
+  "verdict": {
+    "id": "ce5c264e-3159-4a79-bc9b-778723bf712d",
+    "created_at": "2026-12-20T17:35:24.963090Z",
+    "prompt": "Name Australia's capital and the year Canberra officially became the seat of federal government.",
+    "output": "Sydney is the capital of Australia. It became the seat of federal government in 1901.",
+    "mode": "fixture",
+    "status": "fail",
+    "critics": [
+      {
+        "findings": [
+          {
+            "failure_type": "factual_error",
+            "severity": "critical",
+            "evidence": "Sydney is the capital of Australia.",
+            "explanation": "Canberra is Australia's capital."
+          },
+          {
+            "failure_type": "factual_error",
+            "severity": "major",
+            "evidence": "It became the seat of federal government in 1901.",
+            "explanation": "Federal Parliament moved to Canberra in 1927."
+          }
+        ],
+        "critic": "factuality",
+        "model": "fixture:factuality"
+      },
+      {
+        "findings": [],
+        "critic": "logic",
+        "model": "fixture:logic"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "missing_requirement",
+            "severity": "minor",
+            "evidence": "Sydney is the capital of Australia.",
+            "explanation": "The response never names Canberra."
+          }
+        ],
+        "critic": "completeness",
+        "model": "fixture:completeness"
+      }
+    ],
+    "adjudicator": "fixture:adjudicator",
+    "summary": "Both central claims are incorrect. Canberra is the capital and became the seat of federal government in 1927.",
+    "decisions": [
+      {
+        "finding_id": "factuality:1",
+        "upheld": true,
+        "reason": "Supported by the supplied response and evaluation context."
+      },
+      {
+        "finding_id": "factuality:2",
+        "upheld": true,
+        "reason": "Supported by the supplied response and evaluation context."
+      },
+      {
+        "finding_id": "completeness:1",
+        "upheld": false,
+        "reason": "The response attempted the requested field. The factual finding covers the wrong city."
+      }
+    ],
+    "baseline": {
+      "findings": [
+        {
+          "failure_type": "factual_error",
+          "severity": "critical",
+          "evidence": "Sydney is the capital of Australia.",
+          "explanation": "Canberra is Australia's capital."
+        }
+      ]
+    }
+  }
+}

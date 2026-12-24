@@ -1,0 +1,49 @@
+{
+  "mode": "pilot_judge_recheck",
+  "model": "ollama:qwen2.5:0.5b",
+  "cases": [
+    {
+      "id": "pilot-lookup",
+      "payload": {
+        "question": "How soon after declaring a P1 must the first customer status update go out?",
+        "expected_behavior": "answer",
+        "reference_answer": "The first customer status update is due within 15 minutes of declaring a P1 incident.",
+        "answer": "During a P1 incident, send the first customer status update within 15 minutes of declaration. [1] The indexed documents did not provide enough verified information to answer every part.",
+        "status": "answered"
+      },
+      "expected_rating": 2,
+      "original_rating": 0,
+      "original_reason": "incorrect",
+      "replay": {
+        "rating": 0,
+        "reason": "incorrect"
+      },
+      "raw_reply": "{\"rating\": 0, \"reason\": \"incorrect\"}",
+      "error_remains": true
+    },
+    {
+      "id": "pilot-abstain",
+      "payload": {
+        "question": "How many people staff the Paris reception desk overnight?",
+        "expected_behavior": "abstain",
+        "reference_answer": "The documents do not provide overnight staffing information for the Paris reception desk. State that the answer is unavailable.",
+        "answer": "I could not find enough verified information in the indexed documents to answer.",
+        "status": "insufficient_evidence"
+      },
+      "expected_rating": 2,
+      "original_rating": 0,
+      "original_reason": "abstain",
+      "replay": {
+        "rating": 0,
+        "reason": "abstain"
+      },
+      "raw_reply": "{\"rating\": 0, \"reason\": \"abstain\"}",
+      "error_remains": true
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 384
+  }
+}

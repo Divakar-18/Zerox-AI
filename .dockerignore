@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!app/
+!app/**
+!scripts/
+!scripts/seed_demo.py
+!examples/
+!examples/incident-runbook.md
+!docs/
+!docs/phase2-query-trace.json
+app/__pycache__/

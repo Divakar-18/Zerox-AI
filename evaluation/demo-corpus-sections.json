@@ -1,0 +1,86 @@
+[
+  {
+    "source": "A-recovery.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. Confirm that cache health is green."
+  },
+  {
+    "source": "B-error-catalog.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "ERR-CACHE-417 is emitted when the configured TTL exceeds a shard ceiling. ERR-CACHE-417 maps to the Cache Platform queue."
+  },
+  {
+    "source": "C-dashboard.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "The operations dashboard tracks ERR-CACHE-417 occurrence, worker memory, and background job throughput. Open the hourly incident overview."
+  },
+  {
+    "source": "D-cache-ttl.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "To reverse a cache time-to-live increase, restore the previous timeout and restart workers in rolling batches. Verify the original expiry interval."
+  },
+  {
+    "source": "E-drain-workers.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "During remediation, stop routing traffic to one worker at a time. Restart the worker, verify it is healthy, and restore traffic."
+  },
+  {
+    "source": "F-deployment.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "Roll back a failed service deployment by selecting the previous release in the deployment console."
+  },
+  {
+    "source": "G-cache-metrics.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "Cache hit ratio measures requests served without accessing the datastore. Weekly reports annotate major TTL adjustments."
+  },
+  {
+    "source": "H-database.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "Use the replica health page to check database replication lag and primary connectivity."
+  },
+  {
+    "source": "I-credentials.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "Rotate service credentials at the end of the access window and record the next review date."
+  },
+  {
+    "source": "J-scheduled-jobs.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "Retry a scheduled background job once after verifying that the original execution has exited cleanly."
+  },
+  {
+    "source": "K-proxy-log.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request."
+  },
+  {
+    "source": "L-oncall.txt",
+    "heading": null,
+    "page": null,
+    "excerpt": "Assign a Cache Platform incident to the on-call engineer and create a customer update if required."
+  },
+  {
+    "source": "incident-runbook.md",
+    "heading": "P1 customer update",
+    "page": null,
+    "excerpt": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open."
+  },
+  {
+    "source": "incident-runbook.md",
+    "heading": "Ownership",
+    "page": null,
+    "excerpt": "The incident commander owns escalation. The communications lead sends customer updates through the status page."
+  }
+]

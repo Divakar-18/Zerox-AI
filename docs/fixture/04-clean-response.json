@@ -1,0 +1,35 @@
+{
+  "case": "04-clean-response",
+  "expected": "pass",
+  "verdict": {
+    "id": "9d148c8f-e479-42b9-b079-2fd0b5f3f5f1",
+    "created_at": "2026-12-20T17:35:25.006529Z",
+    "prompt": "Write a short status message. Maintenance runs 02:00-02:20 UTC. The dashboard is read-only. The API stays available. Give the time of the next update.",
+    "output": "Scheduled maintenance runs 02:00-02:20 UTC. The dashboard will be read-only and the API will remain available. We will post the next update at 02:20 UTC.",
+    "mode": "fixture",
+    "status": "pass",
+    "critics": [
+      {
+        "findings": [],
+        "critic": "factuality",
+        "model": "fixture:factuality"
+      },
+      {
+        "findings": [],
+        "critic": "logic",
+        "model": "fixture:logic"
+      },
+      {
+        "findings": [],
+        "critic": "completeness",
+        "model": "fixture:completeness"
+      }
+    ],
+    "adjudicator": "fixture:adjudicator",
+    "summary": "The message preserves the maintenance window and service impact and gives a specific time for the next update.",
+    "decisions": [],
+    "baseline": {
+      "findings": []
+    }
+  }
+}

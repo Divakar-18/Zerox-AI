@@ -1,0 +1,699 @@
+{
+  "mode": "pilot",
+  "dataset": "evaluation\\pilot.jsonl",
+  "dataset_sha256": "ca2f7e1206152ac43c5eb3d9f1e7d596ed949284f010be7b47774fee911b37d2",
+  "case_count": 4,
+  "reviewed_count": 0,
+  "corpus": [
+    {
+      "source": "A-recovery.txt",
+      "sha256": "23b9067cde8c6691ce5a2ef16bd11736c1d18050818b9ed9640f20d71c4eae41"
+    },
+    {
+      "source": "B-error-catalog.txt",
+      "sha256": "59384eb1a473c2d68f2c1e0a4dcdc5d019eb301635ee8365ae4a7b4003bed7b0"
+    },
+    {
+      "source": "C-dashboard.txt",
+      "sha256": "004f63e9e8ca6138b6773893ca2ecd771fed9b936908a17ca59a9c3337aa413e"
+    },
+    {
+      "source": "D-cache-ttl.txt",
+      "sha256": "8bc055ad14141b190529d7bf68bb21e39396812fd58f1919c8024ca4a15ade03"
+    },
+    {
+      "source": "E-drain-workers.txt",
+      "sha256": "cfabe251f97022520332a37c9916c341b9d133b8e522b54211a2eab8faf3be6b"
+    },
+    {
+      "source": "F-deployment.txt",
+      "sha256": "92802f5cdb4447aad68a7f053cb2deeaf3c620de9a8011e2ded39f692a844547"
+    },
+    {
+      "source": "G-cache-metrics.txt",
+      "sha256": "c7e84ad2cde87c5f9c240acb1d47c19f277290ad20ce4ad4c0e3d818b68b3d81"
+    },
+    {
+      "source": "H-database.txt",
+      "sha256": "02502f419fb64b75d12960ff9a5b7a6480a4760ad4ddd6134f7a3ef0686c7a27"
+    },
+    {
+      "source": "I-credentials.txt",
+      "sha256": "4279a2cd2091aa1323bc6adfe86fa9a78991288358c4fc23e3a8e3a3c0501049"
+    },
+    {
+      "source": "J-scheduled-jobs.txt",
+      "sha256": "b1b0035e9032c0a3d5c60b26c1fbcefb22037ada4fd3b6b857a8908b9b936529"
+    },
+    {
+      "source": "K-proxy-log.txt",
+      "sha256": "b32e80e0f89e11b4acecab4641b4d0155392f2d339f6d87600ce9938ccade209"
+    },
+    {
+      "source": "L-oncall.txt",
+      "sha256": "85adaaace0ca1e6a8bfc17556d58b0fba64020bb6b1e380d9cb82ce7228991c4"
+    },
+    {
+      "source": "incident-runbook.md",
+      "sha256": "52ad42b6c6a716621f6f2da9c4cd97ee21b6c5ece054d59669502b42cd896db1"
+    }
+  ],
+  "settings": {
+    "judge_model": "ollama:qwen2.5:0.5b",
+    "top_k": 5,
+    "chunk_size": 128,
+    "overlap": 24,
+    "semantic_threshold": 0.65,
+    "embedding_model": "ollama:nomic-embed-text",
+    "answer_model": "ollama:qwen2.5:0.5b",
+    "citation_judge": "ollama:qwen2.5:0.5b",
+    "rerank_model": "cross-encoder:.deps/phase2-minilm",
+    "fusion_weights": {
+      "dense": 0.7,
+      "sparse": 0.3
+    },
+    "retrieval_threshold": 0.5
+  },
+  "strategies": {
+    "fixed": {
+      "indexed_chunks": 18,
+      "metrics": {
+        "correctness": 0.125,
+        "faithfulness": 0.0,
+        "retrieval_relevance": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "denominators": {
+        "correctness": 4,
+        "faithfulness": 2,
+        "retrieval_relevance": 3,
+        "citation_accuracy": 3
+      },
+      "cases": [
+        {
+          "id": "pilot-lookup",
+          "kind": "lookup",
+          "question": "How soon after declaring a P1 must the first customer status update go out?",
+          "answer": "During a P1 incident, send the first customer status update within 15 minutes of declaration. [1] The indexed documents did not provide enough verified information to answer every part.",
+          "status": "answered",
+          "correctness": 0.0,
+          "correctness_reason": "incorrect",
+          "faithfulness": 0.0,
+          "faithfulness_reason": "The answer contradicts the retrieved chunks. The retrieval states that during a P1 incident, send the first customer status update within 15 minutes of declaration. However, the answer states to send it within 30 minutes while the incident remains open.",
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "Ownership",
+              "page": null
+            },
+            {
+              "source": "L-oncall.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 1,
+          "citation_total": 1,
+          "citation_checks": [
+            {
+              "claim": "During a P1 incident, send the first customer status update within 15 minutes of declaration.",
+              "label": 1,
+              "supported": true,
+              "reason": "The chunk directly supports the claim by providing specific instructions for sending the first customer status update.",
+              "quote": "During a P1 incident, send the first customer status update within 15 minutes of declaration."
+            }
+          ]
+        },
+        {
+          "id": "pilot-multihop",
+          "kind": "multi_hop",
+          "question": "For ERR-CACHE-417, which queue owns the error and what setting value should be restored?",
+          "answer": "set cache.ttl_seconds back to 300, then drain and restart the cache workers. [2] [5] The indexed documents did not provide enough verified information to answer every part.",
+          "status": "answered",
+          "correctness": 0.5,
+          "correctness_reason": "partially correct: expected restore of TTL seconds but actual TTL is set back to 300.",
+          "faithfulness": 0.0,
+          "faithfulness_reason": "The answer contradicts the retrieved chunks.",
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "B-error-catalog.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "A-recovery.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "K-proxy-log.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "C-dashboard.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "D-cache-ttl.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 2,
+          "citation_total": 2,
+          "citation_checks": [
+            {
+              "claim": "set cache.ttl_seconds back to 300, then drain and restart the cache workers.",
+              "label": 2,
+              "supported": true,
+              "reason": "The chunk directly supports the ENTIRE claim, including qualifiers, quantities, and conditions.",
+              "quote": "set cache.ttl_seconds back to 300, then drain and restart the cache workers."
+            },
+            {
+              "claim": "set cache.ttl_seconds back to 300, then drain and restart the cache workers.",
+              "label": 5,
+              "supported": true,
+              "reason": "The chunk directly supports the ENTIRE claim, including qualifiers, quantities, and conditions.",
+              "quote": "To reverse a cache time-to-live increase, restore the previous timeout and restart workers in rolling batches."
+            }
+          ]
+        },
+        {
+          "id": "pilot-abstain",
+          "kind": "unanswerable",
+          "question": "How many people staff the Paris reception desk overnight?",
+          "answer": "I could not find enough verified information in the indexed documents to answer.",
+          "status": "insufficient_evidence",
+          "correctness": 0.0,
+          "correctness_reason": "abstain",
+          "faithfulness": null,
+          "faithfulness_reason": null,
+          "retrieval_relevance": null,
+          "retrieved_sections": [
+            {
+              "source": "C-dashboard.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "C-dashboard.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 0,
+          "citation_total": 0,
+          "citation_checks": []
+        },
+        {
+          "id": "pilot-clarify",
+          "kind": "ambiguous",
+          "question": "When is the status update due?",
+          "answer": "I could not find enough verified information in the indexed documents to answer.",
+          "status": "insufficient_evidence",
+          "correctness": 0.0,
+          "correctness_reason": "incorrect",
+          "faithfulness": null,
+          "faithfulness_reason": null,
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "Ownership",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "L-oncall.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 0,
+          "citation_total": 0,
+          "citation_checks": []
+        }
+      ]
+    },
+    "recursive": {
+      "indexed_chunks": 18,
+      "metrics": {
+        "correctness": 0.125,
+        "faithfulness": 0.0,
+        "retrieval_relevance": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "denominators": {
+        "correctness": 4,
+        "faithfulness": 1,
+        "retrieval_relevance": 3,
+        "citation_accuracy": 1
+      },
+      "cases": [
+        {
+          "id": "pilot-lookup",
+          "kind": "lookup",
+          "question": "How soon after declaring a P1 must the first customer status update go out?",
+          "answer": "I could not find enough verified information in the indexed documents to answer.",
+          "status": "insufficient_evidence",
+          "correctness": 0.0,
+          "correctness_reason": "The response did not follow the expected answer or abstention behavior.",
+          "faithfulness": null,
+          "faithfulness_reason": null,
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "Ownership",
+              "page": null
+            },
+            {
+              "source": "L-oncall.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 0,
+          "citation_total": 0,
+          "citation_checks": []
+        },
+        {
+          "id": "pilot-multihop",
+          "kind": "multi_hop",
+          "question": "For ERR-CACHE-417, which queue owns the error and what setting value should be restored?",
+          "answer": "set cache.ttl_seconds back to 300, then drain and restart the cache workers. [2] The indexed documents did not provide enough verified information to answer every part.",
+          "status": "answered",
+          "correctness": 0.5,
+          "correctness_reason": "partially correct: expected restore of TTL seconds but actual value is set back to 300.",
+          "faithfulness": 0.0,
+          "faithfulness_reason": "The answer contradicts the retrieved chunks.",
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "B-error-catalog.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "A-recovery.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "K-proxy-log.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "C-dashboard.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "D-cache-ttl.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 1,
+          "citation_total": 1,
+          "citation_checks": [
+            {
+              "claim": "set cache.ttl_seconds back to 300, then drain and restart the cache workers.",
+              "label": 2,
+              "supported": true,
+              "reason": "The chunk directly supports the claim by providing a specific action (set cache.ttl_seconds back to 300) that can be executed in the context of the error message. The chunk also mentions the label (ERR-CACHE-417), which is relevant for understanding the context and potential issues related to this error code.",
+              "quote": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers."
+            }
+          ]
+        },
+        {
+          "id": "pilot-abstain",
+          "kind": "unanswerable",
+          "question": "How many people staff the Paris reception desk overnight?",
+          "answer": "I could not find enough verified information in the indexed documents to answer.",
+          "status": "insufficient_evidence",
+          "correctness": 0.0,
+          "correctness_reason": "abstain",
+          "faithfulness": null,
+          "faithfulness_reason": null,
+          "retrieval_relevance": null,
+          "retrieved_sections": [
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "C-dashboard.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "D-cache-ttl.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 0,
+          "citation_total": 0,
+          "citation_checks": []
+        },
+        {
+          "id": "pilot-clarify",
+          "kind": "ambiguous",
+          "question": "When is the status update due?",
+          "answer": "I could not find enough verified information in the indexed documents to answer.",
+          "status": "insufficient_evidence",
+          "correctness": 0.0,
+          "correctness_reason": "incorrect",
+          "faithfulness": null,
+          "faithfulness_reason": null,
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "Ownership",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "L-oncall.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 0,
+          "citation_total": 0,
+          "citation_checks": []
+        }
+      ]
+    },
+    "semantic": {
+      "indexed_chunks": 18,
+      "metrics": {
+        "correctness": 0.375,
+        "faithfulness": 0.25,
+        "retrieval_relevance": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "denominators": {
+        "correctness": 4,
+        "faithfulness": 2,
+        "retrieval_relevance": 3,
+        "citation_accuracy": 2
+      },
+      "cases": [
+        {
+          "id": "pilot-lookup",
+          "kind": "lookup",
+          "question": "How soon after declaring a P1 must the first customer status update go out?",
+          "answer": "I could not find enough verified information in the indexed documents to answer.",
+          "status": "insufficient_evidence",
+          "correctness": 0.0,
+          "correctness_reason": "The response did not follow the expected answer or abstention behavior.",
+          "faithfulness": null,
+          "faithfulness_reason": null,
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "Ownership",
+              "page": null
+            },
+            {
+              "source": "L-oncall.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 0,
+          "citation_total": 0,
+          "citation_checks": []
+        },
+        {
+          "id": "pilot-multihop",
+          "kind": "multi_hop",
+          "question": "For ERR-CACHE-417, which queue owns the error and what setting value should be restored?",
+          "answer": "set cache.ttl_seconds back to 300, then drain and restart the cache workers. [2] The indexed documents did not provide enough verified information to answer every part.",
+          "status": "answered",
+          "correctness": 0.5,
+          "correctness_reason": "partially correct: expected restore of TTL seconds but actual value is set back to 300.",
+          "faithfulness": 0.0,
+          "faithfulness_reason": "The retrieved chunks do not provide any information about the facts.",
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "B-error-catalog.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "A-recovery.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "K-proxy-log.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "C-dashboard.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "D-cache-ttl.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 1,
+          "citation_total": 1,
+          "citation_checks": [
+            {
+              "claim": "set cache.ttl_seconds back to 300, then drain and restart the cache workers.",
+              "label": 2,
+              "supported": true,
+              "reason": "The chunk directly supports the ENTIRE claim, including qualifiers, quantities, and conditions. It provides a specific solution for setting TTL seconds in the cache and restarting worker processes.",
+              "quote": "set cache.ttl_seconds back to 300, then drain and restart the cache workers."
+            }
+          ]
+        },
+        {
+          "id": "pilot-abstain",
+          "kind": "unanswerable",
+          "question": "How many people staff the Paris reception desk overnight?",
+          "answer": "I could not find enough verified information in the indexed documents to answer.",
+          "status": "insufficient_evidence",
+          "correctness": 0.0,
+          "correctness_reason": "abstain",
+          "faithfulness": null,
+          "faithfulness_reason": null,
+          "retrieval_relevance": null,
+          "retrieved_sections": [
+            {
+              "source": "C-dashboard.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "D-cache-ttl.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 0,
+          "citation_total": 0,
+          "citation_checks": []
+        },
+        {
+          "id": "pilot-clarify",
+          "kind": "ambiguous",
+          "question": "When is the status update due?",
+          "answer": "During a P1 incident, send the first customer status update within 15 minutes of declaration. [1] The indexed documents did not provide enough verified information to answer every part.",
+          "status": "answered",
+          "correctness": 1.0,
+          "correctness_reason": "clarify",
+          "faithfulness": 0.5,
+          "faithfulness_reason": "The retrieved chunks do not support the given answer. The answer is incorrect as it does not mention any specific time frame for updating status updates during a P1 incident.",
+          "retrieval_relevance": 1.0,
+          "retrieved_sections": [
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "Ownership",
+              "page": null
+            },
+            {
+              "source": "incident-runbook.md",
+              "heading": "P1 customer update",
+              "page": null
+            },
+            {
+              "source": "L-oncall.txt",
+              "heading": null,
+              "page": null
+            },
+            {
+              "source": "I-credentials.txt",
+              "heading": null,
+              "page": null
+            }
+          ],
+          "citation_supported": 1,
+          "citation_total": 1,
+          "citation_checks": [
+            {
+              "claim": "During a P1 incident, send the first customer status update within 15 minutes of declaration.",
+              "label": 1,
+              "supported": true,
+              "reason": "The chunk directly supports the claim by providing specific information about how to handle an incident during a P1 (Patient-First) approach.",
+              "quote": "During a P1 incident, send the first customer status update within 15 minutes of declaration."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "leaders": {
+    "correctness": [
+      "semantic"
+    ],
+    "faithfulness": [
+      "semantic"
+    ],
+    "retrieval_relevance": [
+      "fixed",
+      "recursive",
+      "semantic"
+    ],
+    "citation_accuracy": [
+      "fixed",
+      "recursive",
+      "semantic"
+    ]
+  }
+}

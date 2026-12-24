@@ -1,0 +1,78 @@
+{
+  "case": "01-factual-error",
+  "expected": "fail",
+  "verdict": {
+    "id": "d2e55f61-80d7-41d2-a302-2c5bb180605e",
+    "created_at": "2026-12-20T17:52:16.314000Z",
+    "prompt": "Name Australia's capital and the year Canberra officially became the seat of federal government.",
+    "output": "Sydney is the capital of Australia. It became the seat of federal government in 1901.",
+    "mode": "live",
+    "status": "revise",
+    "critics": [
+      {
+        "findings": [
+          {
+            "failure_type": "unsupported_claim",
+            "severity": "major",
+            "evidence": "Sydney is the capital of Australia. It became the seat of federal government in 1901.",
+            "explanation": "The statement that Sydney is the capital and Canberra officially became the seat of federal government contradicts each other."
+          }
+        ],
+        "critic": "factuality",
+        "model": "ollama:qwen2.5:0.5b"
+      },
+      {
+        "findings": [],
+        "critic": "logic",
+        "model": "ollama:smollm2:360m"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "missed_intent",
+            "severity": "minor",
+            "evidence": "Australia's capital is Sydney. Canberra officially became the seat of federal government in 1901.",
+            "explanation": "The capital of Australia is Sydney. Canberra officially became the seat of federal government in 1901."
+          },
+          {
+            "failure_type": "missing_requirement",
+            "severity": "minor",
+            "evidence": "Australia's capital is Sydney. Canberra officially became the seat of federal government in 1901.",
+            "explanation": "The capital of Australia is Sydney. Canberra officially became the seat of federal government in 1901."
+          }
+        ],
+        "critic": "completeness",
+        "model": "ollama:gemma3:270m"
+      }
+    ],
+    "adjudicator": "ollama:qwen2.5:0.5b",
+    "summary": "Sydney is the capital of Australia.",
+    "decisions": [
+      {
+        "upheld": true,
+        "reason": "The statement that Sydney is the capital and Canberra officially became the seat of federal government contradicts each other.",
+        "finding_id": "factuality:1"
+      },
+      {
+        "upheld": true,
+        "reason": "Australia's capital is Sydney. Canberra officially became the seat of federal government in 1901.",
+        "finding_id": "completeness:1"
+      },
+      {
+        "upheld": false,
+        "reason": "The capital of Australia is Sydney. Canberra officially became the seat of federal government in 1901.",
+        "finding_id": "completeness:2"
+      }
+    ],
+    "baseline": {
+      "findings": [
+        {
+          "failure_type": "contradiction",
+          "severity": "minor",
+          "evidence": "Sydney is the capital of Australia. It became the seat of federal government in 1901.",
+          "explanation": "The statement that Sydney is the capital and Canberra officially became the seat of federal government contradicts each other."
+        }
+      ]
+    }
+  }
+}

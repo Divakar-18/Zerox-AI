@@ -1,0 +1,89 @@
+{
+  "case": "03-missed-intent",
+  "expected": "revise",
+  "verdict": {
+    "id": "8b3012d0-cd83-4ce6-ac5e-92cdc4c59930",
+    "created_at": "2026-12-20T17:54:24.160590Z",
+    "prompt": "A customer reports losing work right before a deadline. Write the first reply, with empathy, practical next steps and a clear follow-up time. Do not promise recovery.",
+    "output": "Thank you for contacting support. Our help center has an article about autosave. Please visit it for assistance.",
+    "mode": "live",
+    "status": "revise",
+    "critics": [
+      {
+        "findings": [
+          {
+            "failure_type": "unsupported_claim",
+            "severity": "minor",
+            "evidence": "The customer reports losing work right before a deadline.",
+            "explanation": "This is an unexpected and urgent situation. It's important to take immediate action to prevent further loss of work."
+          }
+        ],
+        "critic": "factuality",
+        "model": "ollama:qwen2.5:0.5b"
+      },
+      {
+        "findings": [],
+        "critic": "logic",
+        "model": "ollama:smollm2:360m"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "missed_intent",
+            "severity": "minor",
+            "evidence": "The customer was unaware of the issue and didn't contact support. The customer was likely frustrated and seeking help.",
+            "explanation": "The customer was unaware of the issue and didn't contact support. The customer was likely frustrated and seeking help."
+          },
+          {
+            "failure_type": "missing_requirement",
+            "severity": "major",
+            "evidence": "The customer provided a detailed description of the problem, but the issue was not explicitly stated. The customer may have been unaware of the issue and didn't contact support. The customer was likely frustrated and seeking help.",
+            "explanation": "The customer provided a detailed description of the problem, but the issue was not explicitly stated. The customer may have been unaware of the issue and didn't contact support. The customer was likely frustrated and seeking help."
+          },
+          {
+            "failure_type": "missed_intent",
+            "severity": "minor",
+            "evidence": "The customer was likely unaware of the issue and didn't contact support. The customer was likely frustrated and seeking help.",
+            "explanation": "The customer was likely unaware of the issue and didn't contact support. The customer was likely frustrated and seeking help."
+          }
+        ],
+        "critic": "completeness",
+        "model": "ollama:gemma3:270m"
+      }
+    ],
+    "adjudicator": "ollama:qwen2.5:0.5b",
+    "summary": "A customer reports losing work right before a deadline.",
+    "decisions": [
+      {
+        "upheld": false,
+        "reason": "The customer reported an unexpected and urgent situation that requires immediate action to prevent further loss of work.",
+        "finding_id": "factuality:1"
+      },
+      {
+        "upheld": true,
+        "reason": "The customer provided a detailed description of the problem, which is crucial for understanding the issue.",
+        "finding_id": "completeness:1"
+      },
+      {
+        "upheld": false,
+        "reason": "The customer was not explicitly stated that the issue was an autosave. The customer may have been unaware of the issue and didn't contact support.",
+        "finding_id": "completeness:2"
+      },
+      {
+        "upheld": true,
+        "reason": "The customer was likely frustrated and seeking help.",
+        "finding_id": "completeness:3"
+      }
+    ],
+    "baseline": {
+      "findings": [
+        {
+          "failure_type": "missing_requirement",
+          "severity": "minor",
+          "evidence": "The customer reports losing work right before a deadline.",
+          "explanation": "Please visit our help center for assistance."
+        }
+      ]
+    }
+  }
+}

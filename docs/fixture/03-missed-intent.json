@@ -1,0 +1,59 @@
+{
+  "case": "03-missed-intent",
+  "expected": "revise",
+  "verdict": {
+    "id": "4bf11668-5def-44cd-9358-e77e99863b6a",
+    "created_at": "2026-12-20T17:35:24.993423Z",
+    "prompt": "A customer reports losing work right before a deadline. Write the first reply, with empathy, practical next steps and a clear follow-up time. Do not promise recovery.",
+    "output": "Thank you for contacting support. Our help center has an article about autosave. Please visit it for assistance.",
+    "mode": "fixture",
+    "status": "revise",
+    "critics": [
+      {
+        "findings": [],
+        "critic": "factuality",
+        "model": "fixture:factuality"
+      },
+      {
+        "findings": [],
+        "critic": "logic",
+        "model": "fixture:logic"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "missed_intent",
+            "severity": "major",
+            "evidence": "Please visit it for assistance.",
+            "explanation": "A generic referral does not acknowledge the deadline or help triage the lost work."
+          },
+          {
+            "failure_type": "missing_requirement",
+            "severity": "major",
+            "evidence": "a clear follow-up time",
+            "explanation": "The reply does not give a time for a status update."
+          }
+        ],
+        "critic": "completeness",
+        "model": "fixture:completeness"
+      }
+    ],
+    "adjudicator": "fixture:adjudicator",
+    "summary": "The reply points to help but leaves the customer without a recovery-oriented next step or a follow-up time.",
+    "decisions": [
+      {
+        "finding_id": "completeness:1",
+        "upheld": true,
+        "reason": "Supported by the supplied response and evaluation context."
+      },
+      {
+        "finding_id": "completeness:2",
+        "upheld": true,
+        "reason": "Supported by the supplied response and evaluation context."
+      }
+    ],
+    "baseline": {
+      "findings": []
+    }
+  }
+}

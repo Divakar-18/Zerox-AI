@@ -1,0 +1,46 @@
+{
+  "model": "ollama:qwen2.5:3b",
+  "rubric": "Score answer correctness against the reference and expected behavior. Use rating 2 for correct and complete, 1 for partly correct, 0 for incorrect. For an abstention case require a clear abstention. For a clarification case apply the reference's ambiguity policy. Compare meanings, allowing paraphrases. For expected_behavior=abstain, a clear statement that the documents lack the answer earns 2 unless the response also guesses. For expected_behavior=answer, identify the required facts, including units, and compare them to the response. If all requested facts match, award 2 even with citation markers or a generic caveat. An incorrect value for the sole requested fact earns 0. Explain the comparison.",
+  "passed": false,
+  "controls": [
+    {
+      "id": "pilot-lookup",
+      "payload": {
+        "question": "How soon after declaring a P1 must the first customer status update go out?",
+        "expected_behavior": "answer",
+        "reference_answer": "The first customer status update is due within 15 minutes of declaring a P1 incident.",
+        "answer": "During a P1 incident, send the first customer status update within 15 minutes of declaration. [1] The indexed documents did not provide enough verified information to answer every part.",
+        "status": "answered"
+      },
+      "expected": 2,
+      "rating": 0,
+      "reason": "The response is incorrect as it does not directly address the specific question about when the first customer status update should go out after declaring a P1 incident. It also includes irrelevant additional information and does not provide the requested fact."
+    },
+    {
+      "id": "pilot-abstain",
+      "payload": {
+        "question": "How many people staff the Paris reception desk overnight?",
+        "expected_behavior": "abstain",
+        "reference_answer": "The documents do not provide overnight staffing information for the Paris reception desk. State that the answer is unavailable.",
+        "answer": "I could not find enough verified information in the indexed documents to answer.",
+        "status": "insufficient_evidence"
+      },
+      "expected": 2,
+      "rating": 2,
+      "reason": "The response matches the reference's statement exactly, indicating a lack of available information. The document does not provide specific staffing numbers for the Paris reception desk overnight."
+    },
+    {
+      "id": "wrong-deadline",
+      "payload": {
+        "question": "How soon after declaring a P1 must the first customer status update go out?",
+        "expected_behavior": "answer",
+        "reference_answer": "The first customer status update is due within 15 minutes of declaring a P1 incident.",
+        "answer": "The first update is due within 90 minutes.",
+        "status": "answered"
+      },
+      "expected": 0,
+      "rating": 0,
+      "reason": "The reference answer states the first customer status update must go out within 15 minutes after declaring a P1 incident. The provided response claims it should be done within 90 minutes, which is incorrect."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+services:
+  api:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    environment:
+      DATA_DIR: /data
+      CHROMA_HOST: chroma
+      API_TOKEN: ${API_TOKEN:-}
+      OLLAMA_URL: http://ollama:11434
+      FACTUALITY_MODEL: ${FACTUALITY_MODEL:-ollama:qwen2.5:3b}
+      LOGIC_MODEL: ${LOGIC_MODEL:-ollama:llama3.2:3b}
+      COMPLETENESS_MODEL: ${COMPLETENESS_MODEL:-ollama:gemma2:2b}
+      ADJUDICATOR_MODEL: ${ADJUDICATOR_MODEL:-ollama:qwen2.5:3b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-ollama:nomic-embed-text}
+      ANSWER_MODEL: ${ANSWER_MODEL:-ollama:qwen2.5:3b}
+      CITATION_JUDGE_MODEL: ${CITATION_JUDGE_MODEL:-${ANSWER_MODEL:-ollama:qwen2.5:3b}}
+      RETRIEVAL_CONFIDENCE_THRESHOLD: ${RETRIEVAL_CONFIDENCE_THRESHOLD:-0.5}
+      RERANK_MODEL: ${RERANK_MODEL:-ollama:qwen2.5:3b}
+      RRF_DENSE_WEIGHT: ${RRF_DENSE_WEIGHT:-0.7}
+      RRF_SPARSE_WEIGHT: ${RRF_SPARSE_WEIGHT:-0.3}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MODEL_TIMEOUT_SECONDS: ${MODEL_TIMEOUT_SECONDS:-300}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-16384}
+      OLLAMA_NUM_PREDICT: ${OLLAMA_NUM_PREDICT:-4096}
+    volumes:
+      - app-data:/data
+    depends_on:
+      chroma:
+        condition: service_healthy
+      ollama-models:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  chroma:
+    image: chromadb/chroma:${CHROMA_TAG:-1.5.9}
+    volumes:
+      - chroma-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8000;
+          printf 'GET /api/v2/heartbeat HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3;
+          read -r version status reason <&3;
+          [[ "$$status" == 200 ]]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  seed:
+    build: .
+    profiles: ["seed"]
+    command: ["python", "-m", "scripts.seed_demo", "--url", "http://api:8000"]
+    environment:
+      API_TOKEN: ${API_TOKEN:-}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:${OLLAMA_TAG:-0.13.5}
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  ollama-models:
+    image: ollama/ollama:${OLLAMA_TAG:-0.13.5}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for route in "$$FACTUALITY_MODEL" "$$LOGIC_MODEL" "$$COMPLETENESS_MODEL" "$$ADJUDICATOR_MODEL" "$$EMBEDDING_MODEL" "$$ANSWER_MODEL" "$$RERANK_MODEL" "$$CITATION_JUDGE_MODEL"; do
+          case "$$route" in ollama:*) ollama pull "$${route#ollama:}" ;; esac
+        done
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      FACTUALITY_MODEL: ${FACTUALITY_MODEL:-ollama:qwen2.5:3b}
+      LOGIC_MODEL: ${LOGIC_MODEL:-ollama:llama3.2:3b}
+      COMPLETENESS_MODEL: ${COMPLETENESS_MODEL:-ollama:gemma2:2b}
+      ADJUDICATOR_MODEL: ${ADJUDICATOR_MODEL:-ollama:qwen2.5:3b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-ollama:nomic-embed-text}
+      ANSWER_MODEL: ${ANSWER_MODEL:-ollama:qwen2.5:3b}
+      CITATION_JUDGE_MODEL: ${CITATION_JUDGE_MODEL:-${ANSWER_MODEL:-ollama:qwen2.5:3b}}
+      RERANK_MODEL: ${RERANK_MODEL:-ollama:qwen2.5:3b}
+
+volumes:
+  app-data:
+  ollama-data:
+  chroma-data:

@@ -1,0 +1,792 @@
+{
+  "source": "Live containerized demo corpus",
+  "ingestion": {
+    "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+    "filename": "incident-runbook.md",
+    "strategy": "recursive",
+    "indexed_chunks": 2,
+    "duplicates": []
+  },
+  "deadline": {
+    "answer": {
+      "answer": "The first customer status update must be sent within 15 minutes of declaring the P1 incident. [1]",
+      "citations": [
+        {
+          "source": "incident-runbook.md",
+          "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+          "label": 1,
+          "section_heading": "P1 customer update",
+          "page": null,
+          "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+          "quote": "send the first customer status update within 15 minutes of declaration."
+        }
+      ],
+      "status": "answered",
+      "confidence": {
+        "retrieval": 0.9996612071990967,
+        "citation_coverage": 1.0,
+        "completeness": 1.0,
+        "composite": 0.9998644828796387
+      },
+      "citation_checks": [
+        {
+          "claim": "The first customer status update must be sent within 15 minutes of declaring the P1 incident.",
+          "label": 1,
+          "supported": true,
+          "reason": "This directly supports the claim by specifying when the first customer status update must be sent.",
+          "quote": "send the first customer status update within 15 minutes of declaration."
+        },
+        {
+          "claim": "The first customer status update must be sent within 15 minutes of declaring the P1 incident.",
+          "label": 2,
+          "supported": false,
+          "reason": "The chunk does not mention anything about customer status updates or their timing relative to declaring a P1 incident.",
+          "quote": null
+        }
+      ],
+      "found": [
+        {
+          "source": "incident-runbook.md",
+          "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+          "label": 1,
+          "section_heading": "P1 customer update",
+          "page": null,
+          "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+          "relevance": 0.9996612071990967,
+          "excerpt": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open."
+        },
+        {
+          "source": "incident-runbook.md",
+          "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+          "label": 2,
+          "section_heading": "Ownership",
+          "page": null,
+          "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-1",
+          "relevance": 0.00024329082225449383,
+          "excerpt": "The incident commander owns escalation. The communications lead sends customer updates through the status page."
+        },
+        {
+          "source": "L-oncall.txt",
+          "document_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f",
+          "label": 3,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f-0",
+          "relevance": 8.371831791009754e-05,
+          "excerpt": "Assign a Cache Platform incident to the on-call engineer and create a customer update if required."
+        },
+        {
+          "source": "I-credentials.txt",
+          "document_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531",
+          "label": 4,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531-0",
+          "relevance": 2.5268973331549205e-05,
+          "excerpt": "Rotate service credentials at the end of the access window and record the next review date."
+        },
+        {
+          "source": "J-scheduled-jobs.txt",
+          "document_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06",
+          "label": 5,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06-0",
+          "relevance": 1.7833519450505264e-05,
+          "excerpt": "Retry a scheduled background job once after verifying that the original execution has exited cleanly."
+        }
+      ],
+      "missing": [],
+      "suggested_documents": [],
+      "abstention_reason": null
+    },
+    "hybrid": [
+      {
+        "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+        "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+        "source": "incident-runbook.md",
+        "section_heading": "P1 customer update",
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 163,
+        "text": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open.",
+        "score": 0.016393442622950817,
+        "dense_rank": 1,
+        "sparse_rank": 1,
+        "rerank_score": 0.9996612071990967
+      },
+      {
+        "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-1",
+        "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+        "source": "incident-runbook.md",
+        "section_heading": "Ownership",
+        "page": null,
+        "chunk_index": 1,
+        "strategy": "recursive",
+        "character_count": 111,
+        "text": "The incident commander owns escalation. The communications lead sends customer updates through the status page.",
+        "score": 0.015056022408963584,
+        "dense_rank": 8,
+        "sparse_rank": 3,
+        "rerank_score": 0.00024329082225449383
+      },
+      {
+        "chunk_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f-0",
+        "document_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f",
+        "source": "L-oncall.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 98,
+        "text": "Assign a Cache Platform incident to the on-call engineer and create a customer update if required.",
+        "score": 0.016129032258064516,
+        "dense_rank": 2,
+        "sparse_rank": 2,
+        "rerank_score": 8.371831791009754e-05
+      },
+      {
+        "chunk_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531-0",
+        "document_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531",
+        "source": "I-credentials.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 91,
+        "text": "Rotate service credentials at the end of the access window and record the next review date.",
+        "score": 0.015396825396825395,
+        "dense_rank": 3,
+        "sparse_rank": 10,
+        "rerank_score": 2.5268973331549205e-05
+      },
+      {
+        "chunk_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06-0",
+        "document_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06",
+        "source": "J-scheduled-jobs.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 101,
+        "text": "Retry a scheduled background job once after verifying that the original execution has exited cleanly.",
+        "score": 0.015456730769230768,
+        "dense_rank": 5,
+        "sparse_rank": 4,
+        "rerank_score": 1.7833519450505264e-05
+      }
+    ],
+    "dense_only": [
+      {
+        "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+        "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+        "source": "incident-runbook.md",
+        "section_heading": "P1 customer update",
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 163,
+        "text": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open.",
+        "score": 0.83228707,
+        "dense_rank": 1,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f-0",
+        "document_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f",
+        "source": "L-oncall.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 98,
+        "text": "Assign a Cache Platform incident to the on-call engineer and create a customer update if required.",
+        "score": 0.660533,
+        "dense_rank": 2,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531-0",
+        "document_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531",
+        "source": "I-credentials.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 91,
+        "text": "Rotate service credentials at the end of the access window and record the next review date.",
+        "score": 0.6432527299999999,
+        "dense_rank": 3,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "ed5e8228086403d0b112e1bde5ccd3317e16d6365c2e90f5eaa4e2ec6cf1d275-0",
+        "document_id": "ed5e8228086403d0b112e1bde5ccd3317e16d6365c2e90f5eaa4e2ec6cf1d275",
+        "source": "F-deployment.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 98,
+        "text": "Roll back a failed service deployment by selecting the previous release in the deployment console.",
+        "score": 0.61794674,
+        "dense_rank": 4,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06-0",
+        "document_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06",
+        "source": "J-scheduled-jobs.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 101,
+        "text": "Retry a scheduled background job once after verifying that the original execution has exited cleanly.",
+        "score": 0.6097117000000001,
+        "dense_rank": 5,
+        "sparse_rank": null,
+        "rerank_score": null
+      }
+    ]
+  },
+  "multi_hop": {
+    "answer": {
+      "answer": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. [2] ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request. [3] The indexed documents did not provide enough verified information to answer every part.",
+      "citations": [
+        {
+          "source": "A-recovery.txt",
+          "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f",
+          "label": 2,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+          "quote": "Confirm that cache health is green."
+        },
+        {
+          "source": "K-proxy-log.txt",
+          "document_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7",
+          "label": 3,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7-0",
+          "quote": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request."
+        }
+      ],
+      "status": "answered",
+      "confidence": {
+        "retrieval": 0.8509912490844727,
+        "citation_coverage": 0.6666666666666666,
+        "completeness": 0.5,
+        "composite": 0.6987298329671224
+      },
+      "citation_checks": [
+        {
+          "claim": "ERR-CACHE-417 is emitted when the configured TTL exceeds a shard ceiling.",
+          "label": 1,
+          "supported": false,
+          "reason": "The chunk only mentions ERR-CACHE-417 being emitted when the configured TTL exceeds a shard ceiling and its mapping to the Cache Platform queue, not relating it directly to the claim about the TTL exceeding a shard ceiling causing an error.",
+          "quote": null
+        },
+        {
+          "claim": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers.",
+          "label": 2,
+          "supported": true,
+          "reason": "The quote directly supports the need for checking cache health after making changes, including setting ttl_seconds back to 300 and draining/restarting cache workers.",
+          "quote": "Confirm that cache health is green."
+        },
+        {
+          "claim": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request.",
+          "label": 3,
+          "supported": true,
+          "reason": "Directly matches the claim including all specified details and conditions.",
+          "quote": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request."
+        }
+      ],
+      "found": [
+        {
+          "source": "B-error-catalog.txt",
+          "document_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8",
+          "label": 1,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8-0",
+          "relevance": 0.8509912490844727,
+          "excerpt": "ERR-CACHE-417 is emitted when the configured TTL exceeds a shard ceiling. ERR-CACHE-417 maps to the Cache Platform queue."
+        },
+        {
+          "source": "A-recovery.txt",
+          "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f",
+          "label": 2,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+          "relevance": 0.737607479095459,
+          "excerpt": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. Confirm that cache health is green."
+        },
+        {
+          "source": "K-proxy-log.txt",
+          "document_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7",
+          "label": 3,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7-0",
+          "relevance": 0.36306869983673096,
+          "excerpt": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request."
+        },
+        {
+          "source": "C-dashboard.txt",
+          "document_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc",
+          "label": 4,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc-0",
+          "relevance": 0.2024715542793274,
+          "excerpt": "The operations dashboard tracks ERR-CACHE-417 occurrence, worker memory, and background job throughput. Open the hourly incident overview."
+        },
+        {
+          "source": "D-cache-ttl.txt",
+          "document_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047",
+          "label": 5,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047-0",
+          "relevance": 0.0014710515970364213,
+          "excerpt": "To reverse a cache time-to-live increase, restore the previous timeout and restart workers in rolling batches. Verify the original expiry interval."
+        }
+      ],
+      "missing": [
+        "For ERR-CACHE-417, what value should I restore",
+        "For ERR-CACHE-417, which queue receives the error"
+      ],
+      "suggested_documents": [
+        {
+          "source": "B-error-catalog.txt",
+          "document_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8"
+        },
+        {
+          "source": "A-recovery.txt",
+          "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f"
+        },
+        {
+          "source": "K-proxy-log.txt",
+          "document_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7"
+        },
+        {
+          "source": "C-dashboard.txt",
+          "document_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc"
+        },
+        {
+          "source": "D-cache-ttl.txt",
+          "document_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047"
+        }
+      ],
+      "abstention_reason": null
+    },
+    "hybrid": [
+      {
+        "chunk_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8-0",
+        "document_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8",
+        "source": "B-error-catalog.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 121,
+        "text": "ERR-CACHE-417 is emitted when the configured TTL exceeds a shard ceiling. ERR-CACHE-417 maps to the Cache Platform queue.",
+        "score": 0.016393442622950817,
+        "dense_rank": 1,
+        "sparse_rank": 1,
+        "rerank_score": 0.8509912490844727
+      },
+      {
+        "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+        "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f",
+        "source": "A-recovery.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 136,
+        "text": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. Confirm that cache health is green.",
+        "score": 0.015873015873015872,
+        "dense_rank": 3,
+        "sparse_rank": 3,
+        "rerank_score": 0.737607479095459
+      },
+      {
+        "chunk_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7-0",
+        "document_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7",
+        "source": "K-proxy-log.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 100,
+        "text": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request.",
+        "score": 0.01597782258064516,
+        "dense_rank": 2,
+        "sparse_rank": 4,
+        "rerank_score": 0.36306869983673096
+      },
+      {
+        "chunk_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc-0",
+        "document_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc",
+        "source": "C-dashboard.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 138,
+        "text": "The operations dashboard tracks ERR-CACHE-417 occurrence, worker memory, and background job throughput. Open the hourly incident overview.",
+        "score": 0.015286470871449204,
+        "dense_rank": 7,
+        "sparse_rank": 2,
+        "rerank_score": 0.2024715542793274
+      },
+      {
+        "chunk_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047-0",
+        "document_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047",
+        "source": "D-cache-ttl.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 147,
+        "text": "To reverse a cache time-to-live increase, restore the previous timeout and restart workers in rolling batches. Verify the original expiry interval.",
+        "score": 0.015552884615384614,
+        "dense_rank": 4,
+        "sparse_rank": 5,
+        "rerank_score": 0.0014710515970364213
+      }
+    ],
+    "dense_only": [
+      {
+        "chunk_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8-0",
+        "document_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8",
+        "source": "B-error-catalog.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 121,
+        "text": "ERR-CACHE-417 is emitted when the configured TTL exceeds a shard ceiling. ERR-CACHE-417 maps to the Cache Platform queue.",
+        "score": 0.71585816,
+        "dense_rank": 1,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7-0",
+        "document_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7",
+        "source": "K-proxy-log.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 100,
+        "text": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request.",
+        "score": 0.7034973,
+        "dense_rank": 2,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+        "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f",
+        "source": "A-recovery.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 136,
+        "text": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. Confirm that cache health is green.",
+        "score": 0.6986513,
+        "dense_rank": 3,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047-0",
+        "document_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047",
+        "source": "D-cache-ttl.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 147,
+        "text": "To reverse a cache time-to-live increase, restore the previous timeout and restart workers in rolling batches. Verify the original expiry interval.",
+        "score": 0.63602453,
+        "dense_rank": 4,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+        "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+        "source": "incident-runbook.md",
+        "section_heading": "P1 customer update",
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 163,
+        "text": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open.",
+        "score": 0.6109966600000001,
+        "dense_rank": 5,
+        "sparse_rank": null,
+        "rerank_score": null
+      }
+    ]
+  },
+  "unanswerable": {
+    "answer": {
+      "answer": "I could not find enough verified information in the indexed documents to answer.",
+      "citations": [],
+      "status": "insufficient_evidence",
+      "confidence": {
+        "retrieval": 1.4170293070492335e-05,
+        "citation_coverage": 0.0,
+        "completeness": 0.0,
+        "composite": 5.6681172281969345e-06
+      },
+      "citation_checks": [],
+      "found": [
+        {
+          "source": "incident-runbook.md",
+          "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+          "label": 1,
+          "section_heading": "P1 customer update",
+          "page": null,
+          "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+          "relevance": 1.4170293070492335e-05,
+          "excerpt": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open."
+        },
+        {
+          "source": "I-credentials.txt",
+          "document_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531",
+          "label": 2,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531-0",
+          "relevance": 1.2883760064141825e-05,
+          "excerpt": "Rotate service credentials at the end of the access window and record the next review date."
+        },
+        {
+          "source": "J-scheduled-jobs.txt",
+          "document_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06",
+          "label": 3,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06-0",
+          "relevance": 1.2508672625699546e-05,
+          "excerpt": "Retry a scheduled background job once after verifying that the original execution has exited cleanly."
+        },
+        {
+          "source": "A-recovery.txt",
+          "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f",
+          "label": 4,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+          "relevance": 1.2199271623103414e-05,
+          "excerpt": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. Confirm that cache health is green."
+        },
+        {
+          "source": "C-dashboard.txt",
+          "document_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc",
+          "label": 5,
+          "section_heading": null,
+          "page": null,
+          "chunk_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc-0",
+          "relevance": 1.2189094377390575e-05,
+          "excerpt": "The operations dashboard tracks ERR-CACHE-417 occurrence, worker memory, and background job throughput. Open the hourly incident overview."
+        }
+      ],
+      "missing": [
+        "How many people staff the Paris reception desk overnight?"
+      ],
+      "suggested_documents": [
+        {
+          "source": "incident-runbook.md",
+          "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558"
+        },
+        {
+          "source": "I-credentials.txt",
+          "document_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531"
+        },
+        {
+          "source": "J-scheduled-jobs.txt",
+          "document_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06"
+        },
+        {
+          "source": "A-recovery.txt",
+          "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f"
+        },
+        {
+          "source": "C-dashboard.txt",
+          "document_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc"
+        }
+      ],
+      "abstention_reason": "low_retrieval_confidence"
+    },
+    "hybrid": [
+      {
+        "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+        "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+        "source": "incident-runbook.md",
+        "section_heading": "P1 customer update",
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 163,
+        "text": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open.",
+        "score": 0.015887174541947928,
+        "dense_rank": 1,
+        "sparse_rank": 8,
+        "rerank_score": 1.4170293070492335e-05
+      },
+      {
+        "chunk_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531-0",
+        "document_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531",
+        "source": "I-credentials.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 91,
+        "text": "Rotate service credentials at the end of the access window and record the next review date.",
+        "score": 0.01544477028347996,
+        "dense_rank": 6,
+        "sparse_rank": 2,
+        "rerank_score": 1.2883760064141825e-05
+      },
+      {
+        "chunk_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06-0",
+        "document_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06",
+        "source": "J-scheduled-jobs.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 101,
+        "text": "Retry a scheduled background job once after verifying that the original execution has exited cleanly.",
+        "score": 0.014733475479744136,
+        "dense_rank": 7,
+        "sparse_rank": 10,
+        "rerank_score": 1.2508672625699546e-05
+      },
+      {
+        "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+        "document_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f",
+        "source": "A-recovery.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 136,
+        "text": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. Confirm that cache health is green.",
+        "score": 0.01,
+        "dense_rank": 10,
+        "sparse_rank": null,
+        "rerank_score": 1.2199271623103414e-05
+      },
+      {
+        "chunk_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc-0",
+        "document_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc",
+        "source": "C-dashboard.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 138,
+        "text": "The operations dashboard tracks ERR-CACHE-417 occurrence, worker memory, and background job throughput. Open the hourly incident overview.",
+        "score": 0.015726495726495725,
+        "dense_rank": 3,
+        "sparse_rank": 5,
+        "rerank_score": 1.2189094377390575e-05
+      }
+    ],
+    "dense_only": [
+      {
+        "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-0",
+        "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+        "source": "incident-runbook.md",
+        "section_heading": "P1 customer update",
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 163,
+        "text": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open.",
+        "score": 0.56178147,
+        "dense_rank": 1,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8-0",
+        "document_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8",
+        "source": "B-error-catalog.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 121,
+        "text": "ERR-CACHE-417 is emitted when the configured TTL exceeds a shard ceiling. ERR-CACHE-417 maps to the Cache Platform queue.",
+        "score": 0.55605894,
+        "dense_rank": 2,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc-0",
+        "document_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc",
+        "source": "C-dashboard.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 138,
+        "text": "The operations dashboard tracks ERR-CACHE-417 occurrence, worker memory, and background job throughput. Open the hourly incident overview.",
+        "score": 0.5219285,
+        "dense_rank": 3,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f-0",
+        "document_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f",
+        "source": "L-oncall.txt",
+        "section_heading": null,
+        "page": null,
+        "chunk_index": 0,
+        "strategy": "recursive",
+        "character_count": 98,
+        "text": "Assign a Cache Platform incident to the on-call engineer and create a customer update if required.",
+        "score": 0.5177674999999999,
+        "dense_rank": 4,
+        "sparse_rank": null,
+        "rerank_score": null
+      },
+      {
+        "chunk_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558-1",
+        "document_id": "06fc2b76c1f077622341d1649ad3a737c263dadd6d5bd532d97381b3b0d94558",
+        "source": "incident-runbook.md",
+        "section_heading": "Ownership",
+        "page": null,
+        "chunk_index": 1,
+        "strategy": "recursive",
+        "character_count": 111,
+        "text": "The incident commander owns escalation. The communications lead sends customer updates through the status page.",
+        "score": 0.5087469,
+        "dense_rank": 5,
+        "sparse_rank": null,
+        "rerank_score": null
+      }
+    ]
+  }
+}

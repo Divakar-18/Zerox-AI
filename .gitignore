@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.deps/
+data/
+.env
+evaluation/zerox-chunking-*/
+evaluation/local-judge-controls.json
+
+# Frontend build output
+frontend/node_modules/
+frontend/dist/

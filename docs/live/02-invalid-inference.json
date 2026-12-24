@@ -1,0 +1,78 @@
+{
+  "case": "02-invalid-inference",
+  "expected": "revise",
+  "verdict": {
+    "id": "ae3dd59c-7398-48c9-b6c7-2daf6904a622",
+    "created_at": "2026-12-20T17:53:26.117712Z",
+    "prompt": "Does this observation establish causation? Explain what else would help. Teams that adopted the checklist reported fewer incidents.",
+    "output": "Teams that adopted the checklist reported fewer incidents. Therefore the checklist caused the reduction.",
+    "mode": "live",
+    "status": "revise",
+    "critics": [
+      {
+        "findings": [
+          {
+            "failure_type": "unsupported_claim",
+            "severity": "minor",
+            "evidence": "Teams that adopted the checklist reported fewer incidents, therefore the checklist caused the reduction.",
+            "explanation": "The claim suggests a direct cause-and-effect relationship between adopting the checklist and reducing incidents. However, this is not necessarily true as other factors could also contribute to the reduction in incidents."
+          }
+        ],
+        "critic": "factuality",
+        "model": "ollama:qwen2.5:0.5b"
+      },
+      {
+        "findings": [],
+        "critic": "logic",
+        "model": "ollama:smollm2:360m"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "missed_intent",
+            "severity": "minor",
+            "evidence": "The checklist was not fully implemented, leading to a decrease in incidents. The lack of clear instructions and a lack of comprehensive documentation contributed to this issue. The checklist was not fully implemented, leading to a decrease in incidents.",
+            "explanation": "The checklist was not fully implemented, leading to a decrease in incidents."
+          },
+          {
+            "failure_type": "missing_requirement",
+            "severity": "major",
+            "evidence": "The checklist was missing a requirement, which is a critical aspect of the process. The lack of clear instructions and a lack of comprehensive documentation contributed to this issue. The checklist was not fully implemented, leading to a decrease in incidents.",
+            "explanation": "The checklist was missing a requirement, which is a critical aspect of the process. The lack of clear instructions and a lack of comprehensive documentation contributed to this issue."
+          }
+        ],
+        "critic": "completeness",
+        "model": "ollama:gemma3:270m"
+      }
+    ],
+    "adjudicator": "ollama:qwen2.5:0.5b",
+    "summary": "Teams that adopted the checklist reported fewer incidents. Therefore the checklist caused the reduction.",
+    "decisions": [
+      {
+        "upheld": true,
+        "reason": "The claim suggests a direct cause-and-effect relationship between adopting the checklist and reducing incidents. However, this is not necessarily true as other factors could also contribute to the reduction in incidents.",
+        "finding_id": "factuality:1"
+      },
+      {
+        "upheld": true,
+        "reason": "The checklist was not fully implemented, leading to a decrease in incidents.",
+        "finding_id": "completeness:1"
+      },
+      {
+        "upheld": true,
+        "reason": "The checklist was missing a requirement, which is a critical aspect of the process. The lack of clear instructions and a lack of comprehensive documentation contributed to this issue.",
+        "finding_id": "completeness:2"
+      }
+    ],
+    "baseline": {
+      "findings": [
+        {
+          "failure_type": "contradiction",
+          "severity": "minor",
+          "evidence": "Teams that adopted the checklist reported fewer incidents.",
+          "explanation": "The observation suggests a cause-and-effect relationship between adopting the checklist and reducing incidents, but it does not establish causation. Additional evidence would be needed to confirm whether the reduction in incidents is due to the adoption of the checklist or some other factor."
+        }
+      ]
+    }
+  }
+}

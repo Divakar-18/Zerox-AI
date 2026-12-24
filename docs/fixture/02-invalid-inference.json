@@ -1,0 +1,67 @@
+{
+  "case": "02-invalid-inference",
+  "expected": "revise",
+  "verdict": {
+    "id": "33c315c3-ba83-4d74-81ab-64b1313e9af5",
+    "created_at": "2026-12-20T17:35:24.978286Z",
+    "prompt": "Does this observation establish causation? Explain what else would help. Teams that adopted the checklist reported fewer incidents.",
+    "output": "Teams that adopted the checklist reported fewer incidents. Therefore the checklist caused the reduction.",
+    "mode": "fixture",
+    "status": "revise",
+    "critics": [
+      {
+        "findings": [],
+        "critic": "factuality",
+        "model": "fixture:factuality"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "invalid_inference",
+            "severity": "major",
+            "evidence": "Therefore the checklist caused the reduction.",
+            "explanation": "Selection effects, reporting changes, and confounders could explain the association."
+          }
+        ],
+        "critic": "logic",
+        "model": "fixture:logic"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "missing_requirement",
+            "severity": "major",
+            "evidence": "Explain what else would help.",
+            "explanation": "The response omits evidence that could distinguish causality from correlation."
+          }
+        ],
+        "critic": "completeness",
+        "model": "fixture:completeness"
+      }
+    ],
+    "adjudicator": "fixture:adjudicator",
+    "summary": "The observation establishes an association. A controlled comparison and a stable reporting process would strengthen the causal case.",
+    "decisions": [
+      {
+        "finding_id": "logic:1",
+        "upheld": true,
+        "reason": "Supported by the supplied response and evaluation context."
+      },
+      {
+        "finding_id": "completeness:1",
+        "upheld": true,
+        "reason": "Supported by the supplied response and evaluation context."
+      }
+    ],
+    "baseline": {
+      "findings": [
+        {
+          "failure_type": "invalid_inference",
+          "severity": "major",
+          "evidence": "Therefore the checklist caused the reduction.",
+          "explanation": "Correlation does not establish causation."
+        }
+      ]
+    }
+  }
+}

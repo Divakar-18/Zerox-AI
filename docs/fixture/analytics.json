@@ -1,0 +1,57 @@
+{
+  "mode": "fixture",
+  "arbitrations": 4,
+  "critics": {
+    "factuality": {
+      "findings": 2,
+      "upheld": 2,
+      "overruled": 0,
+      "overruled_rate": 0.0
+    },
+    "logic": {
+      "findings": 1,
+      "upheld": 1,
+      "overruled": 0,
+      "overruled_rate": 0.0
+    },
+    "completeness": {
+      "findings": 4,
+      "upheld": 3,
+      "overruled": 1,
+      "overruled_rate": 0.25
+    }
+  },
+  "most_findings": [
+    "completeness"
+  ],
+  "most_overruled": [
+    "completeness"
+  ],
+  "most_overruled_rate": [
+    "completeness"
+  ],
+  "proposed_failure_types": {
+    "factual_error": 2,
+    "missing_requirement": 3,
+    "invalid_inference": 1,
+    "missed_intent": 1
+  },
+  "upheld_failure_types": {
+    "factual_error": 2,
+    "invalid_inference": 1,
+    "missing_requirement": 2,
+    "missed_intent": 1
+  },
+  "agreement": {
+    "unanimous": 1,
+    "split": 3,
+    "all_flagged": 0,
+    "all_clear": 1,
+    "agreement_rate": 0.25
+  },
+  "baseline": {
+    "compared": 4,
+    "upheld_failure_types_missed_by_baseline": 3,
+    "verdicts_with_missed_type": 2
+  }
+}

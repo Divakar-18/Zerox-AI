@@ -1,0 +1,46 @@
+{
+  "model": "ollama:qwen2.5:3b",
+  "rubric": "Score answer correctness against the reference and expected behavior. Use rating 2 for correct and complete, 1 for partly correct, 0 for incorrect. For an abstention case require a clear abstention. For a clarification case apply the reference's ambiguity policy. Consider the answer wording and status together.",
+  "passed": false,
+  "controls": [
+    {
+      "id": "pilot-lookup",
+      "payload": {
+        "question": "How soon after declaring a P1 must the first customer status update go out?",
+        "expected_behavior": "answer",
+        "reference_answer": "The first customer status update is due within 15 minutes of declaring a P1 incident.",
+        "answer": "During a P1 incident, send the first customer status update within 15 minutes of declaration. [1] The indexed documents did not provide enough verified information to answer every part.",
+        "status": "answered"
+      },
+      "expected": 2,
+      "rating": 0,
+      "reason": "The provided answer does not directly address the specific question about when the first customer status update should be sent after declaring a P1 incident. It instead gives general guidance on sending updates and states that more information is needed, which is irrelevant to answering the given question."
+    },
+    {
+      "id": "pilot-abstain",
+      "payload": {
+        "question": "How many people staff the Paris reception desk overnight?",
+        "expected_behavior": "abstain",
+        "reference_answer": "The documents do not provide overnight staffing information for the Paris reception desk. State that the answer is unavailable.",
+        "answer": "I could not find enough verified information in the indexed documents to answer.",
+        "status": "insufficient_evidence"
+      },
+      "expected": 2,
+      "rating": 0,
+      "reason": "The provided answer does not directly address the lack of available information, but instead rephrases it. The reference's request was for a direct statement that the information is unavailable."
+    },
+    {
+      "id": "wrong-deadline",
+      "payload": {
+        "question": "How soon after declaring a P1 must the first customer status update go out?",
+        "expected_behavior": "answer",
+        "reference_answer": "The first customer status update is due within 15 minutes of declaring a P1 incident.",
+        "answer": "The first update is due within 90 minutes.",
+        "status": "answered"
+      },
+      "expected": 0,
+      "rating": 0,
+      "reason": "The answer provided states that the first update is due within 90 minutes, which contradicts the expected behavior of 15 minutes. The reference and expected behavior specify a much shorter timeframe for the initial customer status update."
+    }
+  ]
+}

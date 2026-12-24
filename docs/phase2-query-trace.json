@@ -1,0 +1,260 @@
+{
+  "query": "How do I recover from ERR-CACHE-417 after increasing the cache TTL?",
+  "corpus": {
+    "A-recovery.txt": "ERR-CACHE-417 recovery: set cache.ttl_seconds back to 300, then drain and restart the cache workers. Confirm that cache health is green.",
+    "B-error-catalog.txt": "ERR-CACHE-417 is emitted when the configured TTL exceeds a shard ceiling. ERR-CACHE-417 maps to the Cache Platform queue.",
+    "C-dashboard.txt": "The operations dashboard tracks ERR-CACHE-417 occurrence, worker memory, and background job throughput. Open the hourly incident overview.",
+    "D-cache-ttl.txt": "To reverse a cache time-to-live increase, restore the previous timeout and restart workers in rolling batches. Verify the original expiry interval.",
+    "E-drain-workers.txt": "During remediation, stop routing traffic to one worker at a time. Restart the worker, verify it is healthy, and restore traffic.",
+    "F-deployment.txt": "Roll back a failed service deployment by selecting the previous release in the deployment console.",
+    "G-cache-metrics.txt": "Cache hit ratio measures requests served without accessing the datastore. Weekly reports annotate major TTL adjustments.",
+    "H-database.txt": "Use the replica health page to check database replication lag and primary connectivity.",
+    "I-credentials.txt": "Rotate service credentials at the end of the access window and record the next review date.",
+    "J-scheduled-jobs.txt": "Retry a scheduled background job once after verifying that the original execution has exited cleanly.",
+    "K-proxy-log.txt": "ERR-CACHE-417 appears in the edge proxy histogram when the upstream cache rejects a routing request.",
+    "L-oncall.txt": "Assign a Cache Platform incident to the on-call engineer and create a customer update if required."
+  },
+  "embedding_model": "ollama:nomic-embed-text",
+  "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2 (quantized ONNX CPU)",
+  "weights": {
+    "dense": 0.7,
+    "sparse": 0.3
+  },
+  "dense": [
+    {
+      "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+      "source": "A-recovery.txt",
+      "score": 0.7716465592384338
+    },
+    {
+      "chunk_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8-0",
+      "source": "B-error-catalog.txt",
+      "score": 0.6742367148399353
+    },
+    {
+      "chunk_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7-0",
+      "source": "K-proxy-log.txt",
+      "score": 0.6692664623260498
+    },
+    {
+      "chunk_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047-0",
+      "source": "D-cache-ttl.txt",
+      "score": 0.6536073088645935
+    },
+    {
+      "chunk_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc-0",
+      "source": "C-dashboard.txt",
+      "score": 0.5238169431686401
+    },
+    {
+      "chunk_id": "2d4c6c1ac48328bce35680cc03b7dbc69c1b62dec06bb590e6ccbd07a2675ef2-0",
+      "source": "H-database.txt",
+      "score": 0.5120004415512085
+    },
+    {
+      "chunk_id": "307fa60ab98fa0b3940324c8284082a5f0290013955f4a5036de29651cf6b855-0",
+      "source": "E-drain-workers.txt",
+      "score": 0.506048321723938
+    },
+    {
+      "chunk_id": "ed5e8228086403d0b112e1bde5ccd3317e16d6365c2e90f5eaa4e2ec6cf1d275-0",
+      "source": "F-deployment.txt",
+      "score": 0.5050826668739319
+    },
+    {
+      "chunk_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f-0",
+      "source": "L-oncall.txt",
+      "score": 0.49866217374801636
+    },
+    {
+      "chunk_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531-0",
+      "source": "I-credentials.txt",
+      "score": 0.484671950340271
+    }
+  ],
+  "bm25": [
+    {
+      "chunk_id": "b4304dd6a5667c0480420b50c69c8053aab06a30b67030f0e36310c0f0ea8db8-0",
+      "source": "B-error-catalog.txt",
+      "score": 16.868732383155663
+    },
+    {
+      "chunk_id": "df92e7036cbb10312d1045ff5819de76f4653b7f021b23716c67c569d3fae89f-0",
+      "source": "A-recovery.txt",
+      "score": 15.313154036716117
+    },
+    {
+      "chunk_id": "fdc69a46b5247080a91cc2f64e63972a881b9966c951ee7d34645fd25df246f7-0",
+      "source": "K-proxy-log.txt",
+      "score": 14.403372263857898
+    },
+    {
+      "chunk_id": "762a03b499433a311d3b3f0f965fd5d7a82244a0d629bada33c6a68c6668d6bc-0",
+      "source": "C-dashboard.txt",
+      "score": 13.642057754887276
+    },
+    {
+      "chunk_id": "3a962c32d2d2fa5584ab2dba9601075697e627b16ed03e099481731e8827ab78-0",
+      "source": "G-cache-metrics.txt",
+      "score": 11.872024422448117
+    },
+    {
+      "chunk_id": "115db4e5131ff4190c2fdccae0285f54172a2f0b00247eab23776f22957a9a06-0",
+      "source": "J-scheduled-jobs.txt",
+      "score": 11.797054014293533
+    },
+    {
+      "chunk_id": "8d1289699ae2e248d2c99f7534347c927d41e269d5c5cbbc2de7b8d56f5ed69f-0",
+      "source": "L-oncall.txt",
+      "score": 10.230272648722238
+    },
+    {
+      "chunk_id": "89aa4c7f97712f55b22b573603c566db4ef85d92800219e63feac158b1f5d047-0",
+      "source": "D-cache-ttl.txt",
+      "score": 10.092484496585687
+    },
+    {
+      "chunk_id": "37078ddf87583f399c4ba759a541628224d94100bec2622f0951293b337e5531-0",
+      "source": "I-credentials.txt",
+      "score": 9.023990562250324
+    },
+    {
+      "chunk_id": "ed5e8228086403d0b112e1bde5ccd3317e16d6365c2e90f5eaa4e2ec6cf1d275-0",
+      "source": "F-deployment.txt",
+      "score": 9.007723922479578
+    }
+  ],
+  "fused": [
+    {
+      "source": "A-recovery.txt",
+      "dense_rank": 1,
+      "sparse_rank": 2,
+      "score": 0.01631411951348493,
+      "cross_encoder_score": 0.9985952973365784
+    },
+    {
+      "source": "B-error-catalog.txt",
+      "dense_rank": 2,
+      "sparse_rank": 1,
+      "score": 0.016208355367530406,
+      "cross_encoder_score": 0.9347978830337524
+    },
+    {
+      "source": "K-proxy-log.txt",
+      "dense_rank": 3,
+      "sparse_rank": 3,
+      "score": 0.015873015873015872,
+      "cross_encoder_score": 0.45625123381614685
+    },
+    {
+      "source": "C-dashboard.txt",
+      "dense_rank": 5,
+      "sparse_rank": 4,
+      "score": 0.015456730769230768,
+      "cross_encoder_score": 0.09132377803325653
+    },
+    {
+      "source": "D-cache-ttl.txt",
+      "dense_rank": 4,
+      "sparse_rank": 8,
+      "score": 0.015349264705882352,
+      "cross_encoder_score": 0.06778539717197418
+    },
+    {
+      "source": "L-oncall.txt",
+      "dense_rank": 9,
+      "sparse_rank": 7,
+      "score": 0.014622539476530392,
+      "cross_encoder_score": 0.0001486594701418653
+    },
+    {
+      "source": "F-deployment.txt",
+      "dense_rank": 8,
+      "sparse_rank": 10,
+      "score": 0.01457983193277311,
+      "cross_encoder_score": 1.5388923202408478e-05
+    },
+    {
+      "source": "I-credentials.txt",
+      "dense_rank": 10,
+      "sparse_rank": 9,
+      "score": 0.014347826086956523,
+      "cross_encoder_score": 1.487700683355797e-05
+    },
+    {
+      "source": "H-database.txt",
+      "dense_rank": 6,
+      "sparse_rank": null,
+      "score": 0.010606060606060605,
+      "cross_encoder_score": 1.6893794963834807e-05
+    },
+    {
+      "source": "E-drain-workers.txt",
+      "dense_rank": 7,
+      "sparse_rank": null,
+      "score": 0.01044776119402985,
+      "cross_encoder_score": 9.106139623327181e-05
+    },
+    {
+      "source": "G-cache-metrics.txt",
+      "dense_rank": null,
+      "sparse_rank": 5,
+      "score": 0.004615384615384615,
+      "cross_encoder_score": 0.0009338377276435494
+    },
+    {
+      "source": "J-scheduled-jobs.txt",
+      "dense_rank": null,
+      "sparse_rank": 6,
+      "score": 0.004545454545454545,
+      "cross_encoder_score": 1.7785199815989472e-05
+    }
+  ],
+  "reranked": [
+    {
+      "source": "A-recovery.txt",
+      "cross_encoder_score": 0.9985952973365784
+    },
+    {
+      "source": "B-error-catalog.txt",
+      "cross_encoder_score": 0.9347978830337524
+    },
+    {
+      "source": "K-proxy-log.txt",
+      "cross_encoder_score": 0.45625123381614685
+    },
+    {
+      "source": "C-dashboard.txt",
+      "cross_encoder_score": 0.09132377803325653
+    },
+    {
+      "source": "D-cache-ttl.txt",
+      "cross_encoder_score": 0.06778539717197418
+    }
+  ],
+  "initial_llm_judge": {
+    "model": "ollama:qwen2.5:0.5b",
+    "reranked": [
+      {
+        "source": "F-deployment.txt",
+        "judge_score": 1.0
+      },
+      {
+        "source": "A-recovery.txt",
+        "judge_score": 0.75
+      },
+      {
+        "source": "L-oncall.txt",
+        "judge_score": 0.75
+      },
+      {
+        "source": "G-cache-metrics.txt",
+        "judge_score": 0.75
+      },
+      {
+        "source": "K-proxy-log.txt",
+        "judge_score": 0.5
+      }
+    ]
+  }
+}

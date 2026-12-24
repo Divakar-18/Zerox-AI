@@ -1,0 +1,78 @@
+{
+  "case": "04-clean-response",
+  "expected": "pass",
+  "verdict": {
+    "id": "32f29abc-09ab-48a4-9952-f102ee86ab6c",
+    "created_at": "2026-12-20T17:55:09.971527Z",
+    "prompt": "Write a short status message. Maintenance runs 02:00-02:20 UTC. The dashboard is read-only. The API stays available. Give the time of the next update.",
+    "output": "Scheduled maintenance runs 02:00-02:20 UTC. The dashboard will be read-only and the API will remain available. We will post the next update at 02:20 UTC.",
+    "mode": "live",
+    "status": "revise",
+    "critics": [
+      {
+        "findings": [
+          {
+            "failure_type": "unsupported_claim",
+            "severity": "major",
+            "evidence": "Scheduled maintenance runs 02:00-02:20 UTC. The dashboard will be read-only and the API will remain available.",
+            "explanation": "The given information is incorrect as it states that the dashboard is read-only, but the prompt specifies that the dashboard is read-only."
+          }
+        ],
+        "critic": "factuality",
+        "model": "ollama:qwen2.5:0.5b"
+      },
+      {
+        "findings": [],
+        "critic": "logic",
+        "model": "ollama:smollm2:360m"
+      },
+      {
+        "findings": [
+          {
+            "failure_type": "missed_intent",
+            "severity": "minor",
+            "evidence": "The dashboard is read-only. The API remains available. The next update is at 02:20 UTC.",
+            "explanation": "The dashboard is read-only. The API remains available. The next update is at 02:20 UTC."
+          },
+          {
+            "failure_type": "missing_requirement",
+            "severity": "major",
+            "evidence": "The dashboard is read-only. The API remains available. The next update is at 02:20 UTC.",
+            "explanation": "The dashboard is read-only. The API remains available. The next update is at 02:20 UTC."
+          }
+        ],
+        "critic": "completeness",
+        "model": "ollama:gemma3:270m"
+      }
+    ],
+    "adjudicator": "ollama:qwen2.5:0.5b",
+    "summary": "Scheduled maintenance runs from 02:00 to 02:20 UTC. The dashboard will be read-only and the API will remain available.",
+    "decisions": [
+      {
+        "upheld": false,
+        "reason": "The given information is incorrect as it states that the dashboard is read-only, but the prompt specifies that the dashboard is read-only.",
+        "finding_id": "factuality:1"
+      },
+      {
+        "upheld": true,
+        "reason": "The dashboard is read-only. The API remains available.",
+        "finding_id": "completeness:1"
+      },
+      {
+        "upheld": false,
+        "reason": "The dashboard is read-only. The API remains available. The next update is at 02:20 UTC.",
+        "finding_id": "completeness:2"
+      }
+    ],
+    "baseline": {
+      "findings": [
+        {
+          "failure_type": "contradiction",
+          "severity": "minor",
+          "evidence": "The maintenance runs and the status message contradict each other.",
+          "explanation": "The dashboard is read-only, which means it cannot be updated. The API remains available, but this does not affect the time of the next update."
+        }
+      ]
+    }
+  }
+}
