@@ -14,19 +14,23 @@ flowchart LR
 
 Zerox ingests documents, combines semantic and keyword search, and answers questions with citations to verified excerpts. Its separate arbitration workflow lets three specialist critics independently evaluate an LLM output before an adjudicator resolves their findings.
 
-[Watch the 49-second demo captured from Docker Compose](docs/demo/zerox-demo.webm) · [Read the case study](docs/case-study.md)
+[Watch the Docker Compose demo](docs/demo/zerox-demo.webm) · [Read the case study](docs/case-study.md)
 
 ![Zerox dashboard showing the verified P1 deadline and the two retrieval rankings](docs/demo/dashboard.png)
 
 ## Run locally
 
 ```sh
-docker compose up --build
+docker info
+docker compose up -d --build
+docker compose run --rm seed
 ```
 
 Open the [dashboard](http://127.0.0.1:8080), [Swagger UI](http://127.0.0.1:8000/docs), or [OpenAPI document](http://127.0.0.1:8000/openapi.json). Compose serves the API and dashboard on loopback and runs Chroma and local Ollama on the private Compose network. LangGraph runs inside the API process. SQLite uses the `app-data` volume, Chroma uses `chroma-data`, and Ollama uses `ollama-data`. [Docker Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/)
 
-The bundled configuration uses Qwen for factuality and adjudication, Llama for logic, and Gemma for completeness. Compose defaults to Nomic embeddings and Qwen for answers. Outside Compose, the application defaults to OpenAI `text-embedding-3-small` for embeddings and GPT-4o for answers. Copy [.env.example](.env.example) to `.env` to enable OpenAI or Anthropic for individual roles. Model routes use the format `provider:model`. [OpenAI embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create) ? [Ollama embeddings](https://docs.ollama.com/capabilities/embeddings)
+The bundled configuration uses Qwen for factuality and adjudication, Llama for logic, and Gemma for completeness. Compose defaults to Nomic embeddings and Qwen for answers. Outside Compose, the application defaults to OpenAI `text-embedding-3-small` for embeddings and GPT-4o for answers. Copy [.env.example](.env.example) to `.env` to enable OpenAI or Anthropic for individual roles. Model routes use the format `provider:model`. [OpenAI embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create) · [Ollama embeddings](https://docs.ollama.com/capabilities/embeddings)
+
+The recorded demo uses `EMBEDDING_MODEL=ollama:nomic-embed-text`, `ANSWER_MODEL=ollama:qwen2.5:0.5b`, and `CITATION_JUDGE_MODEL=ollama:qwen2.5:3b`. It mounts the MiniLM ONNX files into the API container and sets `RERANK_MODEL=cross-encoder:/models/minilm`. These are local alternatives to the brief's OpenAI embedding model and GPT-4o or Claude Sonnet generator. [Measured demo and benchmark settings](docs/case-study.md#implementation-and-model-routes)
 
 For local development with Python 3.11+:
 
@@ -167,7 +171,9 @@ Start the API, Chroma, frontend, and local model services, then seed the runbook
 ```sh
 docker compose up -d --build
 docker compose run --rm seed
-python -m scripts.smoke_phase5  # Requires Playwright and Chromium
+python -m pip install -r requirements.txt playwright
+python -m playwright install chromium
+python -m scripts.smoke_phase5
 ```
 
 Open the dashboard at http://localhost:8080 and OpenAPI at http://localhost:8000/docs. Chroma is accessible only on the Compose network and stores its index in a named volume. The API uses its embedded Chroma client when `CHROMA_HOST` is unset.

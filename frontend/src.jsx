@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
@@ -8,6 +8,7 @@ const confidenceLabels = {
   citation_coverage: "Citation coverage",
   completeness: "Completeness",
 };
+const exampleQuestion = "How soon after declaring a P1 must the first customer status update go out?";
 
 async function request(path, token, options = {}) {
   const response = await fetch(path, {
@@ -28,13 +29,13 @@ async function request(path, token, options = {}) {
 }
 
 function Ranking({ title, hits, hybrid, citations = [] }) {
-  return <section className="panel ranking">
-    <h2>{title}</h2>
+  return <section className={hybrid ? "panel ranking hybrid" : "panel ranking dense"}>
+    <div className="section-title"><h2>{title}</h2><small>{hits.length} {hits.length === 1 ? "chunk" : "chunks"}</small></div>
     <p className="muted">{hybrid ? "Dense + BM25 fusion, ranked by relevance" : "Chroma cosine similarity"}</p>
     {hits.length ? <ol>{hits.map((hit, index) => {
       const citation = citations.find(item => item.label === index + 1);
       return <li key={hit.chunk_id} id={hybrid ? "source-" + (index + 1) : undefined} tabIndex={hybrid ? -1 : undefined}>
-        <div className="hit-title"><strong>{hit.source}</strong><span>{(hybrid ? hit.rerank_score : hit.score)?.toFixed(3)}</span></div>
+        <div className="hit-title"><strong>{hit.source}</strong><span title={hybrid ? "Reranker relevance" : "Cosine similarity"}>{(hybrid ? hit.rerank_score : hit.score)?.toFixed(3)}</span></div>
         {(hit.section_heading || hit.page) && <div className="muted">
           {[hit.section_heading, hit.page && "Page " + hit.page].filter(Boolean).join(" · ")}
         </div>}
@@ -79,6 +80,7 @@ function Result({ data }) {
 }
 
 function App() {
+  const questionInput = useRef(null);
   const [documents, setDocuments] = useState([]);
   const [token, setToken] = useState("");
   const [question, setQuestion] = useState("");
@@ -87,6 +89,7 @@ function App() {
   const [uploading, setUploading] = useState(false);
   const [askError, setAskError] = useState("");
   const [corpusStatus, setCorpusStatus] = useState("");
+  const [uploadResult, setUploadResult] = useState("");
 
   async function loadDocuments(accessToken) {
     try {
@@ -102,7 +105,7 @@ function App() {
 
   async function ask(event) {
     event.preventDefault();
-    if (!question.trim()) return;
+    if (searching || !question.trim()) return;
     setSearching(true);
     setResult(null);
     setAskError("");
@@ -123,10 +126,12 @@ function App() {
     const form = event.currentTarget;
     setUploading(true);
     setCorpusStatus("");
+    setUploadResult("");
     try {
-      await request("/v1/ingest", token, { method: "POST", body: new FormData(form) });
+      const indexed = await request("/v1/ingest", token, { method: "POST", body: new FormData(form) });
       form.reset();
       await loadDocuments(token);
+      setUploadResult(`Indexed ${indexed.indexed_chunks} ${indexed.indexed_chunks === 1 ? "chunk" : "chunks"} from ${indexed.filename}.`);
     } catch (error) {
       setCorpusStatus(error.message);
     } finally {
@@ -135,33 +140,48 @@ function App() {
   }
 
   return <>
-    <header><div className="shell bar"><div className="brand"><span aria-hidden="true">Z</span> Zerox</div>
-      <a href="/docs">API docs ↗</a></div></header>
+    <header className="masthead"><div className="shell bar">
+      <div className="brand"><span className="mark" aria-hidden="true">Z</span>Zerox</div>
+      <a className="docs-link" href="/docs">API docs <span aria-hidden="true">↗</span></a>
+    </div></header>
     <main className="shell">
-      <div className="intro"><h1>Search your documents</h1>
-        <p>Ask a question, inspect its evidence, and compare retrieval rankings.</p></div>
+      <div className="intro"><h1>Ask your documents.</h1>
+        <p>Find an answer, then trace it back to the passage that supports it.</p></div>
       <div className="workspace">
         <div className="work">
-          <form className="panel ask" onSubmit={ask}>
+          <form className="panel ask" onSubmit={ask} aria-busy={searching}>
             <label htmlFor="question">Question</label>
-            <textarea id="question" value={question} onChange={event => setQuestion(event.target.value)}
-              placeholder="How soon after declaring a P1 must the first customer update go out?" required maxLength={2000}/>
-            <button disabled={searching}>{searching ? "Searching…" : "Ask and compare"}</button>
+            <textarea id="question" ref={questionInput} value={question} onChange={event => setQuestion(event.target.value)}
+              onKeyDown={event => {
+                if ((event.ctrlKey || event.metaKey) && event.key === "Enter" && !event.nativeEvent.isComposing) {
+                  event.preventDefault();
+                  event.currentTarget.form.requestSubmit();
+                }
+              }}
+              placeholder="What do you want to find in the corpus?" required maxLength={2000}/>
+            <div className="composer-actions">
+              {documents.some(doc => doc.filename === "incident-runbook.md") && <button type="button" className="sample" onClick={() => {
+                setQuestion(exampleQuestion);
+                questionInput.current.focus();
+              }}>Try the P1 deadline question <span aria-hidden="true">↗</span></button>}
+              <button className="primary" disabled={searching}>{searching ? "Searching…" : "Ask and compare"} <span aria-hidden="true">→</span></button>
+            </div>
             {askError && <p role="alert" className="error">{askError}</p>}
           </form>
-          {searching && <p role="status">Retrieving chunks and checking citations…</p>}
+          {searching && <div className="pending" role="status"><span className="pulse" aria-hidden="true"/>Retrieving chunks and checking citations…</div>}
           {result && <Result data={result}/>}
         </div>
         <aside className="panel corpus">
           <div className="section-title"><h2>Corpus</h2><span className="status">{documents.length} documents</span></div>
           <ul className="documents">{documents.map(doc => <li key={doc.document_id}>
-            <span>{doc.filename}</span><small>{doc.indexed_chunks} chunks</small>
+            <span>{doc.filename}</span><small>{doc.indexed_chunks} {doc.indexed_chunks === 1 ? "chunk" : "chunks"}</small>
           </li>)}</ul>
-          <form onSubmit={ingest}>
+          <form className="upload" onSubmit={ingest} aria-busy={uploading}>
             <label htmlFor="file">Add a document</label>
             <input id="file" type="file" name="file" accept=".txt,.md,.markdown,.html,.htm,.pdf" required/>
             <button className="secondary" disabled={uploading}>{uploading ? "Indexing…" : "Ingest document"}</button>
           </form>
+          {uploadResult && <p role="status" className="upload-result">{uploadResult}</p>}
           <details>
             <summary>API access token</summary>
             <form onSubmit={event => { event.preventDefault(); loadDocuments(token); }}>

@@ -788,5 +788,25 @@
         "rerank_score": null
       }
     ]
+  },
+  "unsupported_claim_control": {
+    "source": "incident-runbook.md",
+    "section": "P1 customer update",
+    "passage": "During a P1 incident, send the first customer status update within 15 minutes of declaration. Post another update every 30 minutes while the incident remains open.",
+    "settings": {
+      "EMBEDDING_MODEL": "ollama:nomic-embed-text",
+      "ANSWER_MODEL": "ollama:qwen2.5:0.5b",
+      "CITATION_JUDGE_MODEL": "ollama:qwen2.5:3b",
+      "RERANK_MODEL": "cross-encoder:/models/minilm",
+      "OLLAMA_NUM_CTX": "4096",
+      "OLLAMA_NUM_PREDICT": "384"
+    },
+    "result": {
+      "claim": "The first customer status update is due within 90 minutes of declaring a P1 incident.",
+      "label": 1,
+      "supported": false,
+      "reason": "The chunk specifies sending the first update within 15 minutes and subsequent updates every 30 minutes, not exactly 90 minutes as claimed in the original claim.",
+      "quote": null
+    }
   }
 }

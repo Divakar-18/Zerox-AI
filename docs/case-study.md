@@ -1,26 +1,8 @@
 # Zerox case study
 
-Zerox answers questions over internal documents and lets a reviewer inspect the evidence for each response. The public demo uses a 13-document sample corpus containing an incident runbook and synthetic cache operations notes.
+On the 13-document demo corpus, **semantic chunking recorded 61.11% faithfulness (11/18) and 72.22% citation accuracy (26/36)**, the highest of the three strategies. Fixed overlap scored highest on answer correctness at 33.65%. All three strategies tied on expected-section recall at 97.50%.
 
-```mermaid
-flowchart LR
-  A[Upload Markdown, text, HTML, or PDF] --> B[Normalize and chunk]
-  B --> C[Chroma cosine index]
-  B --> D[BM25 index]
-  C --> E[Weighted rank fusion]
-  D --> E
-  E --> F[Relevance reranker]
-  F --> G[Draft from numbered chunks]
-  G --> H[Verify claim and exact source quote]
-  H --> I[Answer with clickable citations]
-  H --> J[Abstain when evidence is insufficient]
-```
-
-Chroma handles semantic matching, while BM25 provides a separate ranking for exact identifiers such as `ERR-CACHE-417`. Reciprocal rank fusion combines those rankings before the reranker selects five chunks. The dashboard shows the hybrid shortlist beside a five-result cosine-only baseline for the same question. The answer uses the hybrid shortlist.
-
-## Measured evaluation
-
-The approved dataset contains 52 AI-authored, source-checked cases. It includes 16 lookups, 12 multi-hop cases, 12 unanswerable questions, and 12 ambiguous questions. It has zero human-reviewed cases. The same 13 documents, questions, and model settings were used for each strategy. A save-triggered replay reproduced the benchmark, with 156 evaluations and zero recorded scoring errors.
+The approved benchmark used 52 AI-authored, source-checked questions in place of a handwritten dataset. It covers 16 lookups, 12 multi-hop questions, 12 unanswerable questions, and 12 ambiguous questions. All 52 retain pending human-review status. The corpus is one sample incident runbook and 12 synthetic operations notes. Each strategy used the same questions, corpus, and model settings. The save-triggered run reproduced all 156 evaluations with zero recorded scoring errors. [Benchmark and per-case results](../evaluation/ai-benchmark.json) | [Reference dataset](../evaluation/ai-source-checked.jsonl)
 
 | Chunking | Correctness | Faithfulness | Expected-section recall | Citation accuracy |
 | --- | ---: | ---: | ---: | ---: |
@@ -28,22 +10,42 @@ The approved dataset contains 52 AI-authored, source-checked cases. It includes 
 | Section-aware recursive | 32.69% (17/52) | 55.56% (10/18) | 97.50% (39/40) | 41.38% (12/29) |
 | Semantic | 27.88% (14.5/52) | 61.11% (11/18) | 97.50% (39/40) | 72.22% (26/36) |
 
-Correctness and faithfulness allow partial credit. Faithfulness covers answered questions. Section recall measures the expected anchors covered by the retrieved shortlist and excludes cases without anchors. Citation accuracy measures the fraction of published claim?citation pairs supported by the cited chunks.
+Correctness compares the answer with the reference. Faithfulness judges support from the retrieved passages and includes answered cases only. Both scores allow partial credit. Expected-section recall averages the share of expected section anchors retrieved on the 40 cases with anchors.
 
-Semantic chunking produced the highest faithfulness and citation accuracy in this run. Fixed overlap gave the highest correctness. All three retrieved the same share of expected sections. The gap between section recall and correctness shows that retrieving useful material did not consistently lead to a complete, correct answer. [Benchmark and per-case results](../evaluation/ai-benchmark.json) ? [Source-checked dataset](../evaluation/ai-source-checked.jsonl)
-
-## Demo environment
-
-The API, ChromaDB, Ollama, and React dashboard ran under an isolated Docker Compose project. Two seed passes kept the corpus at 13 documents and 14 chunks. The live browser smoke test verified the two rankings, all four displayed confidence scores, and an inline citation opening the exact passage for the 15-minute P1 deadline.
-
-The smoke run used Nomic embeddings, MiniLM reranking, Qwen 2.5 0.5B generation, and Qwen 2.5 3B citation verification. This differs from the benchmark citation-verifier setting. CPU inference with one resident model can take several minutes. The demo omits model wait time.
-
-To reproduce those model routes, set `ANSWER_MODEL=ollama:qwen2.5:0.5b`, `CITATION_JUDGE_MODEL=ollama:qwen2.5:3b`, and `EMBEDDING_MODEL=ollama:nomic-embed-text`. Mount the MiniLM ONNX model and tokenizer directory into the API container and set its `RERANK_MODEL` to `cross-encoder:<mounted-directory>`. The verified run used `OLLAMA_NUM_CTX=4096` and `OLLAMA_NUM_PREDICT=384`.
+Citation accuracy rechecks each distinct claim and numeric citation label in the final answer against the exact retrieved chunk referenced by that label. One claim with two cited chunks can contribute two pairs. The denominator covers published pairs after the live citation filter. It excludes rejected drafts and abstentions with no citations. The metric measures support for published references. Citation coverage in the dashboard instead measures how many drafted claims received at least one verified citation.
 
 ## What the live comparison showed
 
-The deadline question placed the correct runbook section first in both retrieval lists. Hybrid placed the runbook's Ownership section second, although its dense rank was eighth. Dense-only returned the deployment note in fourth place. The verification step rejected the draft citation to Ownership because that passage contains no deadline and kept the citation from the timing section. This query shows that fusion changes the evidence shortlist. Both approaches retrieved the section needed to answer it.
+The dashboard compares hybrid and dense-only rankings for the same question and generates its answer from the hybrid shortlist. The two observed comparisons were mixed:
 
-On the multi-part cache question, both rankings contained the error catalog and recovery note. Hybrid placed the recovery note second, one position higher than dense-only. The answer cited the rollback value of 300 but omitted the queue, even though the catalog contained it. The completeness judge also flagged the rollback part as unresolved despite the answer stating the value. The Paris staffing question ended in an explicit abstention.
+- For the P1 deadline, both lists ranked the correct runbook section first. Hybrid ranked the Ownership section second, up from eighth in the full dense ranking. Ownership contains no deadline. The verifier rejected the draft citation to that section and kept the verified timing citation.
+- For the cache rollback-and-routing question, both lists contained the error catalog and recovery note. Hybrid moved the recovery note from third to second. The answer cited the rollback value of 300 and omitted the queue even though it had retrieved the catalog. The completeness judge also marked the rollback part unresolved despite the stated value.
+- For a question about overnight reception staffing in Paris, the API abstained. In a separate live negative control, the citation verifier rejected a 90-minute deadline claim against the 15-minute runbook passage and returned no supporting quote.
 
-[Short demo recording](demo/zerox-demo.webm) · [Observed API responses and rankings](demo/evidence.json)
+These examples show that hybrid retrieval changes the evidence available to the generator. They do not establish a general advantage over dense-only retrieval. [Live responses, rankings, and citation control](demo/evidence.json)
+
+## Implementation and model routes
+
+The pipeline normalizes and chunks documents, builds a Chroma cosine index and a `rank_bm25` BM25Plus index, combines ranks with weighted reciprocal rank fusion, and reranks the resulting candidates. The answer generator uses the selected passages. The citation verifier checks each claim against its cited passage and requires an exact supporting excerpt.
+
+The brief names OpenAI `text-embedding-3-small` and GPT-4o or Claude Sonnet. The demo uses local Ollama routes so the Compose test can exercise real inference without paid credentials. The application also supports the OpenAI embedding route and OpenAI or Anthropic generation.
+
+| Role | Verified Compose demo | Phase 4 benchmark |
+| --- | --- | --- |
+| Embeddings | `ollama:nomic-embed-text` | Same |
+| Answer generation | `ollama:qwen2.5:0.5b` | Same |
+| Reranking | MiniLM-L6-v2 ONNX cross-encoder | Same model |
+| Citation and completeness during generation | `ollama:qwen2.5:3b` | `ollama:qwen2.5:0.5b` |
+| Independent evaluation judge | Not part of the demo request path | `ollama:qwen2.5:3b` |
+
+The Compose demo used `OLLAMA_NUM_CTX=4096`, `OLLAMA_NUM_PREDICT=384`, and one resident model. Two seed passes kept the corpus at 13 documents and 14 chunks. The edited demo uses captures from the live Docker Compose run and omits inference wait time. [Demo recording](demo/zerox-demo.webm) | [Setup instructions](../README.md#run-locally)
+
+| Time | Scene |
+| --- | --- |
+| 00:07 | Runbook upload and indexed-chunk confirmation |
+| 00:14 | Straightforward P1 deadline lookup |
+| 00:21 | Hybrid and dense-only rankings for that lookup, with the clicked citation |
+| 00:28 | Multi-part cache question |
+| 00:35 | Abstention on a question outside the corpus |
+| 00:42 | Rejected draft citation to the Ownership section |
+| 00:49 | Rejected false 90-minute deadline claim |
