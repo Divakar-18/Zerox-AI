@@ -6,12 +6,13 @@ import os
 import httpx
 
 QUESTION = "How soon after declaring a P1 must the first customer status update go out?"
+ANSWER_WAIT_SECONDS = 600
 
 
 def smoke(api_url, dashboard_url, browser):
     token = os.getenv("API_TOKEN", "")
     headers = {"Authorization": f"Bearer {token}"} if token else {}
-    with httpx.Client(base_url=api_url, headers=headers, timeout=300) as api:
+    with httpx.Client(base_url=api_url, headers=headers, timeout=ANSWER_WAIT_SECONDS) as api:
         schema = api.get("/openapi.json")
         schema.raise_for_status()
         for method, path in [
@@ -37,29 +38,6 @@ def smoke(api_url, dashboard_url, browser):
             and answer["citations"][0]["source"] == "incident-runbook.md"
         )
         print(f"API: {len(documents)} documents, verified 15-minute answer", flush=True)
-        response = api.post("/v1/ask/compare", json={"question": QUESTION})
-        response.raise_for_status()
-        comparison = response.json()
-        hybrid, dense = comparison["hybrid"], comparison["dense_only"]
-        assert len(hybrid) == len(dense) == 5
-        assert [r["dense_rank"] for r in dense] == list(range(1, 6))
-        assert all(
-            r["sparse_rank"] is None and r["rerank_score"] is None for r in dense
-        )
-        assert [r["score"] for r in dense] == sorted(
-            (r["score"] for r in dense), reverse=True
-        )
-        for citation in comparison["answer"]["citations"]:
-            hit = hybrid[citation["label"] - 1]
-            assert (
-                citation["chunk_id"] == hit["chunk_id"]
-                and citation["quote"] in hit["text"]
-            )
-        print(
-            "Comparison: five cosine-ranked dense hits, five hybrid hits, matching citation targets",
-            flush=True,
-        )
-
     smoke_dashboard(dashboard_url, browser)
 
 
@@ -85,12 +63,30 @@ def smoke_dashboard(dashboard_url, browser):
                     response.url.endswith("/v1/ask/compare")
                     and response.request.method == "POST"
                 ),
-                timeout=600000,
+                timeout=ANSWER_WAIT_SECONDS * 1000,
             ) as comparison:
                 page.get_by_role("button", name="Ask and compare").click()
             response = comparison.value
             assert response.ok, (
                 f"Dashboard comparison returned HTTP {response.status}: {response.text()}"
+            )
+            result = response.json()
+            hybrid, dense = result["hybrid"], result["dense_only"]
+            assert len(hybrid) == len(dense) == 5
+            assert [hit["dense_rank"] for hit in dense] == list(range(1, 6))
+            assert all(hit["sparse_rank"] is None and hit["rerank_score"] is None for hit in dense)
+            assert [hit["score"] for hit in dense] == sorted(
+                (hit["score"] for hit in dense), reverse=True
+            )
+            citations = result["answer"]["citations"]
+            assert citations
+            for citation in citations:
+                hit = hybrid[citation["label"] - 1]
+                assert citation["chunk_id"] == hit["chunk_id"]
+                assert citation["quote"] in hit["text"]
+            print(
+                "Comparison: five cosine-ranked dense hits, five hybrid hits, matching citation targets",
+                flush=True,
             )
             page.get_by_role("heading", name="Hybrid", exact=True).wait_for()
             assert page.locator(".ranking ol li").count() == 10

@@ -79,6 +79,7 @@ services:
     environment:
       OLLAMA_NO_CLOUD: "1"
       OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
     volumes:
       - ollama-data:/root/.ollama
     healthcheck:
@@ -95,7 +96,8 @@ services:
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
-        for route in "$$FACTUALITY_MODEL" "$$LOGIC_MODEL" "$$COMPLETENESS_MODEL" "$$ADJUDICATOR_MODEL" "$$EMBEDDING_MODEL" "$$ANSWER_MODEL" "$$RERANK_MODEL" "$$CITATION_JUDGE_MODEL"; do
+        printf '%s\n' "$$FACTUALITY_MODEL" "$$LOGIC_MODEL" "$$COMPLETENESS_MODEL" "$$ADJUDICATOR_MODEL" "$$EMBEDDING_MODEL" "$$ANSWER_MODEL" "$$RERANK_MODEL" "$$CITATION_JUDGE_MODEL" |
+        sort -u | while IFS= read -r route; do
           case "$$route" in ollama:*) ollama pull "$${route#ollama:}" ;; esac
         done
     environment:

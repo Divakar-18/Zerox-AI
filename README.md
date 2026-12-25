@@ -24,8 +24,8 @@ Zerox ingests documents, combines semantic and keyword search, and answers quest
 git clone https://github.com/Divakar-18/Zerox-AI.git
 cd Zerox-AI
 docker info
-docker compose up -d --build
-docker compose run --rm seed
+docker compose up -d --build --wait
+docker compose run --no-deps --rm seed
 ```
 
 Open the [dashboard](http://127.0.0.1:8080), [Swagger UI](http://127.0.0.1:8000/docs), or [OpenAPI document](http://127.0.0.1:8000/openapi.json). Compose serves the API and dashboard on loopback and runs Chroma and local Ollama on the private Compose network. LangGraph runs inside the API process. SQLite uses the `app-data` volume, Chroma uses `chroma-data`, and Ollama uses `ollama-data`. [Docker Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/)
@@ -36,8 +36,8 @@ Default Compose uses `ollama:qwen2.5:3b` for reranking. To use the measured demo
 
 ```sh
 docker compose -f docker-compose.yml -f docker-compose.minilm.yml config --quiet
-docker compose -f docker-compose.yml -f docker-compose.minilm.yml up -d --build
-docker compose -f docker-compose.yml -f docker-compose.minilm.yml run --rm seed
+docker compose -f docker-compose.yml -f docker-compose.minilm.yml up -d --build --wait
+docker compose -f docker-compose.yml -f docker-compose.minilm.yml run --no-deps --rm seed
 ```
 
 The override mounts the MiniLM files read-only at `/models/minilm` and uses Nomic embeddings, Qwen 2.5 0.5B for generation, and Qwen 2.5 3B for citation and completeness checks. It uses a context window of 4096, up to 384 output tokens, one Ollama request at a time, and one resident model. [Measured demo and benchmark settings](docs/case-study.md#implementation-and-model-routes)
@@ -213,8 +213,8 @@ The launcher calibrates Qwen 2.5 3B, then evaluates 52 cases across the three st
 Start the API, Chroma, frontend, and local model services, then seed the runbook and synthetic cache documents:
 
 ```sh
-docker compose up -d --build
-docker compose run --rm seed
+docker compose up -d --build --wait
+docker compose run --no-deps --rm seed
 python -m pip install -r requirements.txt playwright
 python -m playwright install chromium
 python -m scripts.smoke_phase5
@@ -231,7 +231,7 @@ Open the dashboard at http://localhost:8080 and OpenAPI at http://localhost:8000
 
 The dashboard links inline citations to the corresponding hybrid chunk and displays its verified excerpt. Hybrid order reflects the relevance reranker. Dense-only order comes directly from Chroma cosine similarity, with no BM25 or reranking contribution. The seed command skips documents already stored with identical filenames and bytes. If `API_TOKEN` is configured, use the dashboard's token field and set the same environment variable when running the smoke command.
 
-For a slower CPU-only setup, use `python -m scripts.smoke_phase5 --browser-only` to repeat the browser portion after the API checks have passed. The browser check waits up to ten minutes for the real comparison response. Compose limits Ollama to one resident model.
+For a slower CPU-only setup, use `python -m scripts.smoke_phase5 --browser-only` to repeat the comparison and dashboard checks after the API checks have passed. The smoke test allows up to ten minutes for each live answer and checks the rankings from the dashboard's comparison response. Compose limits Ollama to one resident model and one concurrent request, and requests each distinct local model once per initialization.
 
 ## Repository layout
 
