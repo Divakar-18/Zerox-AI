@@ -4,6 +4,8 @@ On the 13-document demo corpus, **semantic chunking recorded 61.11% faithfulness
 
 The approved benchmark used 52 AI-authored, source-checked questions in place of a handwritten dataset. It covers 16 lookups, 12 multi-hop questions, 12 unanswerable questions, and 12 ambiguous questions. All 52 retain pending human-review status. The corpus is one sample incident runbook and 12 synthetic operations notes. Each strategy used the same questions, corpus, and model settings. The save-triggered run reproduced all 156 evaluations with zero recorded scoring errors. [Benchmark and per-case results](../evaluation/ai-benchmark.json) | [Reference dataset](../evaluation/ai-source-checked.jsonl)
 
+The archive's `mode: "pilot"` records the runner's `--pilot` flag, which permits unreviewed inputs. The archive contains the complete approved AI-authored benchmark, with 52 cases in each strategy. [Reproduction settings](../README.md#run-the-approved-benchmark-on-changes)
+
 | Chunking | Correctness | Faithfulness | Expected-section recall | Citation accuracy |
 | --- | ---: | ---: | ---: | ---: |
 | Fixed overlap | 33.65% (17.5/52) | 57.14% (12/21) | 97.50% (39/40) | 38.89% (14/36) |
@@ -28,7 +30,7 @@ These examples show that hybrid retrieval changes the evidence available to the 
 
 The pipeline normalizes and chunks documents, builds a Chroma cosine index and a `rank_bm25` BM25Plus index, combines ranks with weighted reciprocal rank fusion, and reranks the resulting candidates. The answer generator uses the selected passages. The citation verifier checks each claim against its cited passage and requires an exact supporting excerpt.
 
-The brief names OpenAI `text-embedding-3-small` and GPT-4o or Claude Sonnet. The demo uses local Ollama routes so the Compose test can exercise real inference without paid credentials. The application also supports the OpenAI embedding route and OpenAI or Anthropic generation.
+The brief names OpenAI `text-embedding-3-small` and GPT-4o or Claude Sonnet. The measured demo and benchmark used the approved Nomic embeddings substitute. The recorded generation and verification routes used local Qwen to run without paid credentials. The application also supports the OpenAI embedding route and OpenAI or Anthropic generation.
 
 | Role | Verified Compose demo | Phase 4 benchmark |
 | --- | --- | --- |

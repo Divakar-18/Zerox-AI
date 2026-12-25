@@ -1,0 +1,23 @@
+services:
+  api:
+    environment:
+      EMBEDDING_MODEL: ollama:nomic-embed-text
+      ANSWER_MODEL: ollama:qwen2.5:0.5b
+      CITATION_JUDGE_MODEL: ollama:qwen2.5:3b
+      RERANK_MODEL: cross-encoder:/models/minilm
+      OLLAMA_NUM_CTX: "4096"
+      OLLAMA_NUM_PREDICT: "384"
+      RRF_DENSE_WEIGHT: "0.7"
+      RRF_SPARSE_WEIGHT: "0.3"
+      RETRIEVAL_CONFIDENCE_THRESHOLD: "0.5"
+    volumes:
+      - ./.deps/phase2-minilm:/models/minilm:ro
+  ollama:
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+  ollama-models:
+    environment:
+      EMBEDDING_MODEL: ollama:nomic-embed-text
+      ANSWER_MODEL: ollama:qwen2.5:0.5b
+      CITATION_JUDGE_MODEL: ollama:qwen2.5:3b
+      RERANK_MODEL: cross-encoder:/models/minilm

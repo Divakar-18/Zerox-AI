@@ -14,13 +14,15 @@ flowchart LR
 
 Zerox ingests documents, combines semantic and keyword search, and answers questions with citations to verified excerpts. Its separate arbitration workflow lets three specialist critics independently evaluate an LLM output before an adjudicator resolves their findings.
 
-[Watch the Docker Compose demo](docs/demo/zerox-demo.webm) · [Read the case study](docs/case-study.md)
+[Try the portfolio replay](https://divakar-ai.vercel.app/projects/zerox) · [Watch the Docker Compose demo](docs/demo/zerox-demo.webm) · [Read the case study](docs/case-study.md) · [Project 6 evidence checklist](docs/project-6-audit.md)
 
 ![Zerox dashboard showing the verified P1 deadline and the two retrieval rankings](docs/demo/dashboard.png)
 
 ## Run locally
 
 ```sh
+git clone https://github.com/Divakar-18/Zerox-AI.git
+cd Zerox-AI
 docker info
 docker compose up -d --build
 docker compose run --rm seed
@@ -30,7 +32,15 @@ Open the [dashboard](http://127.0.0.1:8080), [Swagger UI](http://127.0.0.1:8000/
 
 The bundled configuration uses Qwen for factuality and adjudication, Llama for logic, and Gemma for completeness. Compose defaults to Nomic embeddings and Qwen for answers. Outside Compose, the application defaults to OpenAI `text-embedding-3-small` for embeddings and GPT-4o for answers. Copy [.env.example](.env.example) to `.env` to enable OpenAI or Anthropic for individual roles. Model routes use the format `provider:model`. [OpenAI embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create) · [Ollama embeddings](https://docs.ollama.com/capabilities/embeddings)
 
-The recorded demo uses `EMBEDDING_MODEL=ollama:nomic-embed-text`, `ANSWER_MODEL=ollama:qwen2.5:0.5b`, and `CITATION_JUDGE_MODEL=ollama:qwen2.5:3b`. It mounts the MiniLM ONNX files into the API container and sets `RERANK_MODEL=cross-encoder:/models/minilm`. These are local alternatives to the brief's OpenAI embedding model and GPT-4o or Claude Sonnet generator. [Measured demo and benchmark settings](docs/case-study.md#implementation-and-model-routes)
+Default Compose uses `ollama:qwen2.5:3b` for reranking. To use the measured demo's RAG configuration, [download the pinned MiniLM files](#download-the-measured-minilm-reranker) and start Compose with the opt-in override:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.minilm.yml config --quiet
+docker compose -f docker-compose.yml -f docker-compose.minilm.yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose.minilm.yml run --rm seed
+```
+
+The override mounts the MiniLM files read-only at `/models/minilm` and uses Nomic embeddings, Qwen 2.5 0.5B for generation, and Qwen 2.5 3B for citation and completeness checks. It uses a context window of 4096, up to 384 output tokens, one Ollama request at a time, and one resident model. [Measured demo and benchmark settings](docs/case-study.md#implementation-and-model-routes)
 
 For local development with Python 3.11+:
 
@@ -95,6 +105,24 @@ Set `RERANK_MODEL` to an Ollama, OpenAI, or Anthropic route. Compose defaults to
 
 For CPU cross-encoder reranking, put MiniLM's `tokenizer.json` and a compatible ONNX export in the same directory, naming the export `model.onnx`. Set `RERANK_MODEL=cross-encoder:<directory>`. With Compose, use a directory inside the mounted data volume. [MiniLM model files](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/739bce82df32cacea8ff0edf73ab49ae315e5a5f)
 
+### Download the measured MiniLM reranker
+
+Run from the repository root. The demo and benchmark used the quantized AVX2 CPU export of `cross-encoder/ms-marco-MiniLM-L6-v2` (about 23 MB), renamed to `model.onnx` for the loader. [Pinned model files](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/739bce82df32cacea8ff0edf73ab49ae315e5a5f)
+
+```powershell
+$modelDir = '.deps/phase2-minilm'
+$modelUrl = 'https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/739bce82df32cacea8ff0edf73ab49ae315e5a5f'
+New-Item -ItemType Directory -Force $modelDir | Out-Null
+Invoke-WebRequest "$modelUrl/tokenizer.json" -OutFile "$modelDir/tokenizer.json"
+Invoke-WebRequest "$modelUrl/onnx/model_quint8_avx2.onnx" -OutFile "$modelDir/model.onnx"
+Get-FileHash "$modelDir/tokenizer.json", "$modelDir/model.onnx" -Algorithm SHA256
+```
+
+| File | SHA-256 |
+| --- | --- |
+| `tokenizer.json` | `d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66` |
+| `model.onnx` | `c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9` |
+
 The synthetic `ERR-CACHE-417` example records every stage and its scores from a live Nomic and MiniLM run. [Phase 2 query trace](docs/phase2-query-trace.json)
 
 ## Grounded answers and citation checks
@@ -114,6 +142,8 @@ When retrieval confidence falls below `RETRIEVAL_CONFIDENCE_THRESHOLD` (default 
 ## Phase 4 evaluation
 
 The project owner approved the [52 AI-authored, source-checked cases](evaluation/ai-source-checked.jsonl) as the Phase 4 dataset substitute. The set covers 16 lookups, 12 multi-hop questions, 12 unanswerable questions, and 12 ambiguous questions. The source-checked references match the dataset and corpus hashes recorded in the [completed benchmark](evaluation/ai-benchmark.json). Its 156 per-case results include 52 results per strategy and zero recorded correctness-scoring errors. All 52 cases retain pending human-review status.
+
+The archived report retains `mode: "pilot"`. The runner writes that label for `--pilot`, which permits unreviewed inputs. This archive is the full approved AI-authored benchmark. The four-case calibration pilot below was a separate run.
 
 | Strategy | Correctness | Faithfulness | Expected-section recall | Citation accuracy |
 | --- | ---: | ---: | ---: | ---: |
@@ -150,10 +180,22 @@ The [measured pilot report](evaluation/pilot-results.json) includes the judge's 
 
 ### Run the approved benchmark on changes
 
-Start local Ollama with the installed `qwen2.5:3b`, `qwen2.5:0.5b`, and `nomic-embed-text` models. The Windows benchmark launcher uses PowerShell 7 (`pwsh.exe`), the MiniLM files at `.deps/phase2-minilm`, and Python at `.deps/verify-env/Scripts/python.exe`. Start the watcher from the workspace root and leave it running while editing:
+Install Python 3.11+, [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows), and [Ollama](https://ollama.com/download). From the repository root, install the Python dependencies and [download MiniLM](#download-the-measured-minilm-reranker):
 
 ```powershell
-.deps/verify-env/Scripts/python.exe -m scripts.watch_phase4 --ollama-url http://127.0.0.1:11439
+pwsh --version
+python -m venv .deps/verify-env
+.deps/verify-env/Scripts/python.exe -m pip install -r requirements.txt pytest
+ollama pull nomic-embed-text
+ollama pull qwen2.5:0.5b
+ollama pull qwen2.5:3b
+ollama list
+```
+
+Leave Ollama running. The commands below use the desktop app's default address `http://127.0.0.1:11434`. If you start a separate server, pass its address instead. From the repository root, start the watcher and leave it running while editing:
+
+```powershell
+.deps/verify-env/Scripts/python.exe -m scripts.watch_phase4 --ollama-url http://127.0.0.1:11434
 ```
 
 The watcher runs automatically after a saved content change. It covers application Python files, dependency and runtime configuration, the sample corpus and its source trace, the evaluation runner and launcher, the approved dataset, and the calibration inputs. It groups nearby saves and runs one benchmark at a time. A save during a run causes that run to be marked failed and queues another run against the new inputs. Use `--once` to exit after the first triggered run.
@@ -161,8 +203,10 @@ The watcher runs automatically after a saved content change. It covers applicati
 Each triggered run writes `trigger.json`, `controls.json`, `run.log`, and the completed `report.json` under `data/phase4-on-change/<UTC timestamp>/`. The trigger record lists changed files, input hashes and the invoked command. It marks a run passed only after the exit code and complete report are verified. To rerun directly with the same configuration:
 
 ```powershell
-.\scripts\phase4-local.ps1 -OllamaUrl http://127.0.0.1:11439 -Controls data/phase4-controls.json -Output data/phase4-rerun.json
+pwsh -NoProfile -File scripts/phase4-local.ps1 -OllamaUrl http://127.0.0.1:11434
 ```
+
+The launcher calibrates Qwen 2.5 3B, then evaluates 52 cases across the three strategies. It uses the same Nomic and MiniLM artifacts as the demo, Qwen 2.5 0.5B for both generation and live citation checks, a 4096-token context window, and a 384-token generation cap. It uses 128-character chunks with overlap 24, a 0.65 semantic boundary threshold, five final hits, 0.7/0.3 fusion weights, and a 0.5 retrieval confidence threshold. Direct reruns write `data/phase4-controls.json` and `data/phase4-rerun.json` by default. Use one local Ollama model at a time on memory-constrained machines. [Ollama server settings](https://docs.ollama.com/faq)
 
 ## Phase 5 dashboard
 
