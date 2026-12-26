@@ -42,6 +42,17 @@ docker compose -f docker-compose.yml -f docker-compose.minilm.yml run --no-deps 
 
 The override mounts the MiniLM files read-only at `/models/minilm` and uses Nomic embeddings, Qwen 2.5 0.5B for generation, and Qwen 2.5 3B for citation and completeness checks. It uses a context window of 4096, up to 384 output tokens, one Ollama request at a time, and one resident model. [Measured demo and benchmark settings](docs/case-study.md#implementation-and-model-routes)
 
+### Low-memory dashboard profile
+
+This opt-in profile uses Qwen 2.5 1.5B for generation, citation verification, and completeness. Sharing one chat model removes the model swap between drafting and verification. Ollama still runs one request at a time with one model resident. The first start downloads the chat model (about 1 GB). Keep model weights in Docker's native `ollama-data` volume on Windows. [Comparison timeout audit](docs/project-6-audit.md#docker-comparison-timeout-follow-up)
+
+The profile requires explicit numerals in a claim to appear in its verbatim supporting excerpt. This can reject a valid citation when the source writes a number out or uses a different unit.
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.minilm.yml -f docker-compose.low-memory.yml up -d --build --wait
+docker compose -f docker-compose.yml -f docker-compose.minilm.yml -f docker-compose.low-memory.yml run --no-deps --rm seed
+```
+
 For local development with Python 3.11+:
 
 ```sh

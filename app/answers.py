@@ -32,6 +32,7 @@ COMPLETENESS_PROMPT = (
     "or partially answered request in missing. Keep each entry short and state no new facts."
 )
 CITATION_MARKER = re.compile(r"\[([0-9]{1,3})\]")
+NUMERIC_LITERAL = re.compile(r"(?<!\w)[+-]?\d+(?:[.,]\d+)*")
 Score = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 ClaimText = Annotated[str, Field(min_length=1, max_length=1000)]
 Reference = Annotated[int, Field(ge=0, le=999)]
@@ -109,6 +110,7 @@ class Answer(Model):
 
 class AnswerSettings(Model):
     retrieval_threshold: Score = 0.5
+    require_numeric_evidence: bool = False
 
 
 def part_key(text: str) -> str:
@@ -216,6 +218,11 @@ class GroundedAnswers:
         reason = ruling.reason
         if ruling.supported and not valid_quote:
             reason = "The judge did not provide a verbatim supporting excerpt from the cited chunk."
+        if supported and self.settings.require_numeric_evidence:
+            claim_numbers = set(NUMERIC_LITERAL.findall(claim))
+            if not claim_numbers.issubset(NUMERIC_LITERAL.findall(quote)):
+                supported = False
+                reason = "The supporting excerpt omits an explicit number in the claim."
         return CitationCheck(
             claim=claim,
             label=label,

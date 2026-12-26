@@ -248,7 +248,10 @@ class Rag:
             self.generator,
             os.getenv("CITATION_JUDGE_MODEL", self.generator),
             AnswerSettings(
-                retrieval_threshold=os.getenv("RETRIEVAL_CONFIDENCE_THRESHOLD", "0.5")
+                retrieval_threshold=os.getenv("RETRIEVAL_CONFIDENCE_THRESHOLD", "0.5"),
+                require_numeric_evidence=(
+                    os.getenv("CITATION_REQUIRE_NUMERIC_EVIDENCE", "0") == "1"
+                ),
             ),
             fixture=fixture,
         )

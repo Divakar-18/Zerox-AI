@@ -1,0 +1,10 @@
+services:
+  api:
+    environment:
+      ANSWER_MODEL: ollama:qwen2.5:1.5b
+      CITATION_JUDGE_MODEL: ollama:qwen2.5:1.5b
+      CITATION_REQUIRE_NUMERIC_EVIDENCE: "1"
+  ollama-models:
+    environment:
+      ANSWER_MODEL: ollama:qwen2.5:1.5b
+      CITATION_JUDGE_MODEL: ollama:qwen2.5:1.5b

@@ -124,6 +124,51 @@ def test_phase3_checks_each_pair_and_scores_only_grounded_answer(
     )
 
 
+@pytest.mark.parametrize(
+    "strict,seconds,supported", [(False, 900, True), (True, 900, False), (True, 120, True)]
+)
+def test_optional_numeric_citation_check(
+    tmp_path, monkeypatch, configure, strict, seconds, supported
+):
+    excerpt = "A retry is allowed after 120 seconds."
+    monkeypatch.setenv("CITATION_REQUIRE_NUMERIC_EVIDENCE", str(int(strict)))
+
+    async def search(self, request):
+        return [hit(1, excerpt, 0.9)]
+
+    async def post(self, url, data, headers=None):
+        payload = json.loads(data["messages"][1]["content"])
+        if "context" in payload:
+            result = {
+                "claims": [
+                    {"text": f"A retry is allowed after {seconds} seconds.", "references": [1]}
+                ]
+            }
+        elif "chunk" in payload:
+            result = {
+                "supported": True,
+                "quote": excerpt,
+                "reason": "It gives the retry timing.",
+            }
+        else:
+            result = {"addressed": ["Retry delay"], "missing": []}
+        return {"message": {"content": json.dumps(result)}}
+
+    monkeypatch.setattr(Rag, "search", search)
+    monkeypatch.setattr(Providers, "post", post)
+    with TestClient(create_app(tmp_path, fixture=False)) as client:
+        response = client.post("/v1/ask", json={"question": "When can I retry?"})
+
+    assert response.status_code == 200
+    result = response.json()
+    check = result["citation_checks"][0]
+    assert check["supported"] == supported
+    assert check["quote"] == (excerpt if supported else None)
+    if not supported:
+        assert "explicit number" in check["reason"]
+        assert result["status"] == "insufficient_evidence"
+
+
 @pytest.mark.parametrize("relevance", [None, 0.49])
 def test_phase3_weak_retrieval_abstains_before_generation(
     tmp_path, monkeypatch, configure, relevance
